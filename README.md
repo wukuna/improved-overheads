@@ -1,8 +1,14 @@
 # Improved Overheads
 
+> This guide describes [Plugin Hub PR #20302](https://github.com/runelite/plugin-hub/pull/20302). Features from that update may not be in your installed Hub version yet.
+
 Customize overhead chat, health and resource bars, hitsplats, prayer icons and corner badges. Choose **My player**, **Party**, **Other players** or **NPCs** before editing; each group keeps its own appearance settings.
 
 **Availability:** the first [Plugin Hub submission](https://github.com/runelite/plugin-hub/pull/20302) is awaiting review. This guide describes that submitted version.
+
+To hide the sidebar icon while keeping the plugin running, enable **Hide side panel** in RuneLite’s regular plugin settings. Turn it off there to restore the panel.
+
+The native-style HP bar stays below prayer icons. Fresh installs use native HP and hitsplat placement; existing saved positions are retained. Native prayer-background removal and custom background styling are separate choices.
 
 ## Getting started
 
@@ -58,6 +64,8 @@ Other players retain only their visible overhead icons. The local combat/misc di
 ## Hitsplats and restoration
 
 Under **Hits**, choose OSRS, Modern or numbers-only artwork, then set size, lifetime, opacity, motion and layout. Modern backgrounds have separate damage, miss and status styling. Special encounter indicators keep their original artwork.
+
+HP and hitsplats use **Native** positioning on a fresh install. **Bars → Health → HP position and size → Native** keeps HP beneath prayer icons, including when the health bar appears after a prayer. Existing saved placements and offsets are preserved.
 
 **Hits → Position and size → Native** keeps hitsplats anchored on the target while retaining your style, layout, motion and manual offsets. Side placements use the configured layout and overlap handling. Scrolling layouts support upward/downward motion in one to four columns.
 
