@@ -6,6 +6,8 @@ Customize overhead chat, health and resource bars, hitsplats, prayer icons and c
 
 To hide the sidebar icon while keeping the plugin running, enable **Hide side panel** in RuneLite’s regular plugin settings. Turn it off there to restore the panel.
 
+The native-style HP bar stays below prayer icons. Fresh installs use native HP and hitsplat placement; existing saved positions are retained. Native prayer-background removal and custom background styling are separate choices.
+
 ## Getting started
 
 1. Open the Improved Overheads side panel and select the actor group you want to customize.
