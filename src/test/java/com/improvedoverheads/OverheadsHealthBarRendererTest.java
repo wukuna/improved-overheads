@@ -63,65 +63,34 @@ public class OverheadsHealthBarRendererTest
 		assertEquals(30.0, OverheadsHealthBarRenderer.clampedCustomWidth(Double.NaN), 0.0);
 		assertEquals(2.0, OverheadsHealthBarRenderer.clampedHealthBarHeight(0.0), 0.0);
 		assertEquals(20.0, OverheadsHealthBarRenderer.clampedHealthBarHeight(999.0), 0.0);
-		assertEquals(5.0,
-			OverheadsHealthBarRenderer.clampedHealthBarHeight(Double.POSITIVE_INFINITY), 0.0);
+		assertEquals(5.0, OverheadsHealthBarRenderer.clampedHealthBarHeight(Double.POSITIVE_INFINITY), 0.0);
 	}
 
 	@Test
 	public void fixedScalePreservesConfiguredPercentage()
 	{
-		assertEquals(
-			100,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.FIXED,
-				100,
-				150,
-				100,
-				160));
+		assertEquals(100,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.FIXED, 100, 150, 100, 160));
 	}
 
 	@Test
 	public void thresholdScaleSwitchesAtPublicHealthScale()
 	{
-		assertEquals(
-			100,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.THRESHOLD,
-				100,
-				150,
-				100,
-				99));
-		assertEquals(
-			150,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.THRESHOLD,
-				100,
-				150,
-				100,
-				100));
+		assertEquals(100, OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.THRESHOLD, 100, 150,
+				100, 99));
+		assertEquals(150, OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.THRESHOLD, 100, 150,
+				100, 100));
 
-		assertEquals(
-			100,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.THRESHOLD,
-				100,
-				100,
-				100,
-				100));
+		assertEquals(100, OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.THRESHOLD, 100, 100,
+				100, 100));
 	}
 
 	@Test
 	public void wholePixelBarWidthsUseCrispCenteredCoordinates()
 	{
-		assertEquals(75.0,
-			OverheadsHealthBarRenderer.alignedCenteredCoordinate(100.0, 50.0),
-			0.0);
-		assertEquals(63.0,
-			OverheadsHealthBarRenderer.alignedCenteredCoordinate(100.0, 75.0),
-			0.0);
-		assertEquals(74.75,
-			OverheadsHealthBarRenderer.alignedCenteredCoordinate(100.0, 50.5),
-			0.0);
+		assertEquals(75.0, OverheadsHealthBarRenderer.alignedCenteredCoordinate(100.0, 50.0), 0.0);
+		assertEquals(63.0, OverheadsHealthBarRenderer.alignedCenteredCoordinate(100.0, 75.0), 0.0);
+		assertEquals(74.75, OverheadsHealthBarRenderer.alignedCenteredCoordinate(100.0, 50.5), 0.0);
 	}
 
 	@Test
@@ -130,16 +99,11 @@ public class OverheadsHealthBarRendererTest
 		assertHealthBarOffset(210, 380);
 		assertHealthBarOffset(470, 125);
 
-		assertEquals(
-			10.0,
-			OverheadsHealthBarRenderer.barLeft(210, 30.5, 10)
-				- OverheadsHealthBarRenderer.barLeft(210, 30.5, 0),
-			0.0);
-		assertEquals(
-			-10.0,
-			OverheadsHealthBarRenderer.barTop(380, 5.5, 10)
-				- OverheadsHealthBarRenderer.barTop(380, 5.5, 0),
-			0.0);
+		assertEquals(10.0,
+				OverheadsHealthBarRenderer.barLeft(210, 30.5, 10) - OverheadsHealthBarRenderer.barLeft(210, 30.5, 0),
+				0.0);
+		assertEquals(-10.0,
+				OverheadsHealthBarRenderer.barTop(380, 5.5, 10) - OverheadsHealthBarRenderer.barTop(380, 5.5, 0), 0.0);
 	}
 
 	@Test
@@ -147,20 +111,10 @@ public class OverheadsHealthBarRendererTest
 	{
 		int chatLaneTop = 120;
 		double height = 5.0;
-		assertEquals(
-			113.0,
-			OverheadsHealthBarRenderer.solidBarTop(chatLaneTop, height, 0, 0.0),
-			0.0);
-		assertEquals(
-			113.0,
-			OverheadsHealthBarRenderer.solidBarTop(chatLaneTop, height, 0, 2.0),
-			0.0);
+		assertEquals(113.0, OverheadsHealthBarRenderer.solidBarTop(chatLaneTop, height, 0, 0.0), 0.0);
+		assertEquals(113.0, OverheadsHealthBarRenderer.solidBarTop(chatLaneTop, height, 0, 2.0), 0.0);
 
-		double barTop = OverheadsHealthBarRenderer.solidBarTop(
-			chatLaneTop,
-			height,
-			0,
-			10.0);
+		double barTop = OverheadsHealthBarRenderer.solidBarTop(chatLaneTop, height, 0, 10.0);
 		assertEquals(105.0, barTop, 0.0);
 		assertEquals(chatLaneTop, barTop + height + 10.0, 0.0);
 	}
@@ -168,74 +122,32 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void dynamicScaleInterpolatesAndClampsAtThreshold()
 	{
-		assertEquals(
-			100,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.DYNAMIC,
-				100,
-				150,
-				100,
-				30));
-		assertEquals(
-			125,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.DYNAMIC,
-				100,
-				150,
-				100,
-				65));
-		assertEquals(
-			150,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.DYNAMIC,
-				100,
-				150,
-				100,
-				200));
+		assertEquals(100,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.DYNAMIC, 100, 150, 100, 30));
+		assertEquals(125,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.DYNAMIC, 100, 150, 100, 65));
+		assertEquals(150,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.DYNAMIC, 100, 150, 100, 200));
 	}
 
 	private static void assertHealthBarOffset(int anchorX, int anchorY)
 	{
-		assertEquals(
-			10,
-			OverheadsHealthBarRenderer.barLeft(anchorX, 30, 10)
+		assertEquals(10, OverheadsHealthBarRenderer.barLeft(anchorX, 30, 10)
 				- OverheadsHealthBarRenderer.barLeft(anchorX, 30, 0));
-		assertEquals(
-			-10,
-			OverheadsHealthBarRenderer.barTop(anchorY, 5, 10)
-				- OverheadsHealthBarRenderer.barTop(anchorY, 5, 0));
-		assertEquals(
-			7,
-			anchorY - OverheadsHealthBarRenderer.barTop(anchorY, 5, 0));
+		assertEquals(-10,
+				OverheadsHealthBarRenderer.barTop(anchorY, 5, 10) - OverheadsHealthBarRenderer.barTop(anchorY, 5, 0));
+		assertEquals(7, anchorY - OverheadsHealthBarRenderer.barTop(anchorY, 5, 0));
 	}
 
 	@Test
 	public void malformedLowThresholdsAreClampedToTheBossMinimum()
 	{
-		assertEquals(
-			100,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.DYNAMIC,
-				100,
-				150,
-				20,
-				10));
-		assertEquals(
-			100,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.DYNAMIC,
-				100,
-				150,
-				20,
-				20));
-		assertEquals(
-			150,
-			OverheadsHealthBarRenderer.effectiveScalePercent(
-				OverheadsHealthScaleMode.DYNAMIC,
-				100,
-				150,
-				20,
-				100));
+		assertEquals(100,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.DYNAMIC, 100, 150, 20, 10));
+		assertEquals(100,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.DYNAMIC, 100, 150, 20, 20));
+		assertEquals(150,
+				OverheadsHealthBarRenderer.effectiveScalePercent(OverheadsHealthScaleMode.DYNAMIC, 100, 150, 20, 100));
 	}
 
 	@Test
@@ -248,16 +160,7 @@ public class OverheadsHealthBarRendererTest
 		Color border = new Color(0, 0, 0, 64);
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				2,
-				2,
-				4,
-				2,
-				2,
-				front,
-				back,
-				border);
+			BarDrawing.drawCustomBar(graphics, 2, 2, 4, 2, 2, front, back, border);
 		}
 		finally
 		{
@@ -272,38 +175,22 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void computesFrontAndBackBoundsForEveryFillDirection()
 	{
-		assertEquals(
-			new Rectangle(10, 20, 3, 4),
-			OverheadsHealthBarRenderer.frontBounds(
-				10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT));
-		assertEquals(
-			new Rectangle(13, 20, 5, 4),
-			OverheadsHealthBarRenderer.backBounds(
-				10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT));
-		assertEquals(
-			new Rectangle(15, 20, 3, 4),
-			OverheadsHealthBarRenderer.frontBounds(
-				10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.RIGHT_TO_LEFT));
-		assertEquals(
-			new Rectangle(10, 20, 5, 4),
-			OverheadsHealthBarRenderer.backBounds(
-				10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.RIGHT_TO_LEFT));
-		assertEquals(
-			new Rectangle(10, 20, 8, 2),
-			OverheadsHealthBarRenderer.frontBounds(
-				10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.TOP_TO_BOTTOM));
-		assertEquals(
-			new Rectangle(10, 22, 8, 2),
-			OverheadsHealthBarRenderer.backBounds(
-				10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.TOP_TO_BOTTOM));
-		assertEquals(
-			new Rectangle(10, 22, 8, 2),
-			OverheadsHealthBarRenderer.frontBounds(
-				10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.BOTTOM_TO_TOP));
-		assertEquals(
-			new Rectangle(10, 20, 8, 2),
-			OverheadsHealthBarRenderer.backBounds(
-				10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.BOTTOM_TO_TOP));
+		assertEquals(new Rectangle(10, 20, 3, 4),
+				OverheadsHealthBarRenderer.frontBounds(10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT));
+		assertEquals(new Rectangle(13, 20, 5, 4),
+				OverheadsHealthBarRenderer.backBounds(10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT));
+		assertEquals(new Rectangle(15, 20, 3, 4),
+				OverheadsHealthBarRenderer.frontBounds(10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.RIGHT_TO_LEFT));
+		assertEquals(new Rectangle(10, 20, 5, 4),
+				OverheadsHealthBarRenderer.backBounds(10, 20, 8, 4, 3, OverheadsHealthBarFillDirection.RIGHT_TO_LEFT));
+		assertEquals(new Rectangle(10, 20, 8, 2),
+				OverheadsHealthBarRenderer.frontBounds(10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.TOP_TO_BOTTOM));
+		assertEquals(new Rectangle(10, 22, 8, 2),
+				OverheadsHealthBarRenderer.backBounds(10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.TOP_TO_BOTTOM));
+		assertEquals(new Rectangle(10, 22, 8, 2),
+				OverheadsHealthBarRenderer.frontBounds(10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.BOTTOM_TO_TOP));
+		assertEquals(new Rectangle(10, 20, 8, 2),
+				OverheadsHealthBarRenderer.backBounds(10, 20, 8, 4, 2, OverheadsHealthBarFillDirection.BOTTOM_TO_TOP));
 	}
 
 	@Test
@@ -312,8 +199,7 @@ public class OverheadsHealthBarRendererTest
 		Color full = new Color(100, 200, 40, 240);
 		Color empty = new Color(20, 40, 80, 40);
 		assertEquals(empty, OverheadsHealthBarRenderer.healthBasedColor(full, empty, 0.0));
-		assertEquals(new Color(60, 120, 60, 140),
-			OverheadsHealthBarRenderer.healthBasedColor(full, empty, 0.5));
+		assertEquals(new Color(60, 120, 60, 140), OverheadsHealthBarRenderer.healthBasedColor(full, empty, 0.5));
 		assertEquals(full, OverheadsHealthBarRenderer.healthBasedColor(full, empty, 1.0));
 		assertEquals(0.0, OverheadsHealthBarRenderer.healthFraction(-10, 100), 0.0);
 		assertEquals(1.0, OverheadsHealthBarRenderer.healthFraction(200, 100), 0.0);
@@ -326,18 +212,9 @@ public class OverheadsHealthBarRendererTest
 		Graphics2D squareGraphics = square.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				squareGraphics,
-				4, 3, 4, 3, 2,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.SOLID,
-				Color.GREEN, Color.RED,
-				OverheadsHealthBarGradient.SOLID,
-				Color.RED, Color.BLACK,
-				0.5,
-				Color.BLUE,
-				2,
-				0);
+			BarDrawing.drawCustomBar(squareGraphics, 4, 3, 4, 3, 2, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.SOLID, Color.GREEN, Color.RED, OverheadsHealthBarGradient.SOLID,
+					Color.RED, Color.BLACK, 0.5, Color.BLUE, 2, 0);
 		}
 		finally
 		{
@@ -353,18 +230,9 @@ public class OverheadsHealthBarRendererTest
 		Graphics2D roundedGraphics = rounded.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				roundedGraphics,
-				3, 3, 6, 6, 6,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.SOLID,
-				Color.GREEN, Color.RED,
-				OverheadsHealthBarGradient.SOLID,
-				Color.RED, Color.BLACK,
-				1.0,
-				new Color(0, 0, 0, 0),
-				0,
-				3);
+			BarDrawing.drawCustomBar(roundedGraphics, 3, 3, 6, 6, 6, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.SOLID, Color.GREEN, Color.RED, OverheadsHealthBarGradient.SOLID,
+					Color.RED, Color.BLACK, 1.0, new Color(0, 0, 0, 0), 0, 3);
 		}
 		finally
 		{
@@ -382,18 +250,9 @@ public class OverheadsHealthBarRendererTest
 		Graphics2D graphics = image.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				3, 3, 10, 10, 10,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.SOLID,
-				Color.GREEN, Color.GREEN,
-				OverheadsHealthBarGradient.SOLID,
-				Color.RED, Color.RED,
-				1.0,
-				new Color(0, 0, 0, 0),
-				0,
-				5);
+			BarDrawing.drawCustomBar(graphics, 3, 3, 10, 10, 10, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.SOLID, Color.GREEN, Color.GREEN, OverheadsHealthBarGradient.SOLID,
+					Color.RED, Color.RED, 1.0, new Color(0, 0, 0, 0), 0, 5);
 		}
 		finally
 		{
@@ -423,18 +282,9 @@ public class OverheadsHealthBarRendererTest
 		Graphics2D graphics = image.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				2, 3, 50, 6, 25,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.SOLID,
-				Color.GREEN, Color.GREEN,
-				OverheadsHealthBarGradient.SOLID,
-				Color.RED, Color.RED,
-				0.5,
-				new Color(25, 25, 25, 230),
-				0.1,
-				0.5);
+			BarDrawing.drawCustomBar(graphics, 2, 3, 50, 6, 25, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.SOLID, Color.GREEN, Color.GREEN, OverheadsHealthBarGradient.SOLID,
+					Color.RED, Color.RED, 0.5, new Color(25, 25, 25, 230), 0.1, 0.5);
 		}
 		finally
 		{
@@ -454,18 +304,9 @@ public class OverheadsHealthBarRendererTest
 		Graphics2D graphics = image.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				2.0, 2.0, 6.5, 2.5, 6.5,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.SOLID,
-				Color.GREEN, Color.GREEN,
-				OverheadsHealthBarGradient.SOLID,
-				Color.RED, Color.RED,
-				1.0,
-				new Color(0, 0, 0, 0),
-				0.0,
-				0.0);
+			BarDrawing.drawCustomBar(graphics, 2.0, 2.0, 6.5, 2.5, 6.5, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.SOLID, Color.GREEN, Color.GREEN, OverheadsHealthBarGradient.SOLID,
+					Color.RED, Color.RED, 1.0, new Color(0, 0, 0, 0), 0.0, 0.0);
 		}
 		finally
 		{
@@ -483,30 +324,12 @@ public class OverheadsHealthBarRendererTest
 		Graphics2D graphics = image.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				1, 1, 4, 4, 4,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.HORIZONTAL,
-				Color.RED, Color.BLUE,
-				OverheadsHealthBarGradient.SOLID,
-				Color.BLACK, Color.BLACK,
-				1.0,
-				new Color(0, 0, 0, 0),
-				0,
-				0);
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				6, 1, 3, 4, 3,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.VERTICAL,
-				Color.RED, Color.BLUE,
-				OverheadsHealthBarGradient.SOLID,
-				Color.BLACK, Color.BLACK,
-				1.0,
-				new Color(0, 0, 0, 0),
-				0,
-				0);
+			BarDrawing.drawCustomBar(graphics, 1, 1, 4, 4, 4, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.HORIZONTAL, Color.RED, Color.BLUE, OverheadsHealthBarGradient.SOLID,
+					Color.BLACK, Color.BLACK, 1.0, new Color(0, 0, 0, 0), 0, 0);
+			BarDrawing.drawCustomBar(graphics, 6, 1, 3, 4, 3, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.VERTICAL, Color.RED, Color.BLUE, OverheadsHealthBarGradient.SOLID,
+					Color.BLACK, Color.BLACK, 1.0, new Color(0, 0, 0, 0), 0, 0);
 		}
 		finally
 		{
@@ -521,10 +344,8 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void absoluteGradientCoordinatesStayAnchoredToTheFullBar()
 	{
-		BufferedImage relative = renderCoordinateMode(
-			OverheadsHealthBarGradientCoordinates.SEGMENT);
-		BufferedImage absolute = renderCoordinateMode(
-			OverheadsHealthBarGradientCoordinates.FULL_BAR);
+		BufferedImage relative = renderCoordinateMode(OverheadsHealthBarGradientCoordinates.SEGMENT);
+		BufferedImage absolute = renderCoordinateMode(OverheadsHealthBarGradientCoordinates.FULL_BAR);
 
 		assertEquals(Color.BLUE.getRGB(), relative.getRGB(4, 1));
 		assertEquals(Color.RED.getRGB(), relative.getRGB(5, 1));
@@ -536,12 +357,10 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void frontAndBackGradientCoordinatesCanDiffer()
 	{
-		BufferedImage frontRelative = renderCoordinateMode(
-			OverheadsHealthBarGradientCoordinates.SEGMENT,
-			OverheadsHealthBarGradientCoordinates.FULL_BAR);
-		BufferedImage backRelative = renderCoordinateMode(
-			OverheadsHealthBarGradientCoordinates.FULL_BAR,
-			OverheadsHealthBarGradientCoordinates.SEGMENT);
+		BufferedImage frontRelative = renderCoordinateMode(OverheadsHealthBarGradientCoordinates.SEGMENT,
+				OverheadsHealthBarGradientCoordinates.FULL_BAR);
+		BufferedImage backRelative = renderCoordinateMode(OverheadsHealthBarGradientCoordinates.FULL_BAR,
+				OverheadsHealthBarGradientCoordinates.SEGMENT);
 
 		assertEquals(Color.BLUE.getRGB(), frontRelative.getRGB(4, 1));
 		assertNotEquals(Color.RED.getRGB(), frontRelative.getRGB(5, 1));
@@ -563,8 +382,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void damageTrailHoldsThenDrainsAndResetsOnScaleChange()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(1.0, state.update(1.0, 30, 0L, 400, 600), 0.0);
 		assertEquals(1.0, state.update(0.5, 30, 100L, 400, 600), 0.0);
 		assertEquals(1.0, state.update(0.5, 30, 499L, 400, 600), 0.0);
@@ -579,13 +397,11 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void exactMaximumPrimesTheFirstTrailFromDamageAmount()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState exact =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState exact = new OverheadsHealthBarRenderer.DamageTrailState();
 		exact.recordUnobservedDamage(20, 100, 0.6, 30, 100L);
 		assertEquals(0.8, exact.update(0.6, 30, 101L, 400, 600), 0.0);
 
-		OverheadsHealthBarRenderer.DamageTrailState unknown =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState unknown = new OverheadsHealthBarRenderer.DamageTrailState();
 		unknown.recordUnobservedDamage(20, null, 0.6, 30, 100L);
 		assertEquals(0.6, unknown.update(0.6, 30, 101L, 400, 600), 0.0);
 		assertEquals(0.6, unknown.update(0.6, 30, 500L, 400, 600), 0.0);
@@ -595,8 +411,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void observedPublicHealthCanPrimeAnUnknownActorsFirstHit()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, null, 0.8, 30, 100L);
 
 		assertEquals(0.8, state.update(0.6, 30, 101L, 400, 600), 0.0);
@@ -607,8 +422,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void pendingFirstHitUsesItsEventTimeInsteadOfReplayingWhenFirstRendered()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, null, 0.8, 30, 100L);
 
 		assertEquals(0.6, state.update(0.6, 30, 1200L, 400, 600), 0.0);
@@ -617,8 +431,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void pendingHitsKeepTheirOwnTimelinesBeforeTheFirstRender()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, null, 0.8, 30, 0L);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 900L);
 
@@ -628,8 +441,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void overlappingPendingHitsRetainFreshEarlierDamage()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, null, 0.8, 30, 0L);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 100L);
 
@@ -639,8 +451,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void offscreenDamageUsesTheHitTimeAfterTheBarWasInitialized()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(0.8, state.update(0.8, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 0.8, 30, 100L);
 
@@ -650,8 +461,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void recentOffscreenDamageStillShowsAfterTheBarWasInitialized()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(0.8, state.update(0.8, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 0.8, 30, 100L);
 
@@ -661,8 +471,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void postHitPublicRatioFallsBackToTheLastRenderedHealth()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(0.8, state.update(0.8, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 100L);
 
@@ -672,8 +481,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void delayedPostHitPublicRatioDoesNotReplayOldDamage()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(0.8, state.update(0.8, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 100L);
 
@@ -683,8 +491,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void consecutivePostHitSamplesKeepTheirIndividualEventTimes()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(0.8, state.update(0.8, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 100L);
 		state.recordUnobservedDamage(20, null, 0.4, 30, 900L);
@@ -695,8 +502,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void mixedPreAndPostHitSamplesKeepTheFreshHitTimeline()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(1.0, state.update(1.0, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 1.0, 30, 1L);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 900L);
@@ -707,8 +513,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void firstRenderMixedSamplesDoNotFoldOldDamageIntoTheFreshHit()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, null, 1.0, 30, 1L);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 900L);
 
@@ -718,8 +523,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void firstRenderPostHitSamplesKeepTheFreshObservedBaseline()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, null, 0.8, 30, 1L);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 900L);
 
@@ -729,8 +533,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void mixedPendingEvidenceUsesTheCurrentPublicHealthScale()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		state.recordUnobservedDamage(20, 100, null, 0, 0L);
 		state.recordUnobservedDamage(20, null, 0.6, 30, 900L);
 
@@ -740,8 +543,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void exactDamageKeepsTheLargerPreviouslyRenderedBaseline()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(0.8, state.update(0.8, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(10, 100, 0.8, 30, 100L);
 
@@ -751,8 +553,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void overlappingHitsDrainContinuouslyAtTheOlderExpirationBoundary()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(1.0, state.update(1.0, 30, 0L, 445, 245), 0.0);
 		state.recordUnobservedDamage(20, null, 1.0, 30, 100L);
 		assertEquals(1.0, state.update(0.8, 30, 101L, 445, 245), 0.0);
@@ -768,8 +569,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void partialHealingClearsUnappliedDamageBeforeTheNextHit()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 		assertEquals(1.0, state.update(1.0, 30, 0L, 445, 245), 0.0);
 		assertEquals(1.0, state.update(0.5, 30, 100L, 445, 245), 0.0);
 		state.recordUnobservedDamage(10, 100, 0.5, 30, 150L);
@@ -782,8 +582,7 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void firstObservationStartsAtAnAlreadyDamagedActorsCurrentHealth()
 	{
-		OverheadsHealthBarRenderer.DamageTrailState state =
-			new OverheadsHealthBarRenderer.DamageTrailState();
+		OverheadsHealthBarRenderer.DamageTrailState state = new OverheadsHealthBarRenderer.DamageTrailState();
 
 		assertEquals(15.0 / 36.0, state.update(15.0 / 36.0, 36, 100L, 445, 245), 0.0);
 		assertEquals(15.0 / 36.0, state.update(15.0 / 36.0, 36, 600L, 445, 245), 0.0);
@@ -792,105 +591,53 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void onlyHealthDamageHitsplatsPrimeTheTrail()
 	{
+		assertEquals(true, OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.DAMAGE_OTHER));
+		assertEquals(true, OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.POISON));
+		assertEquals(true, OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.BURN));
 		assertEquals(true,
-			OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.DAMAGE_OTHER));
-		assertEquals(true,
-			OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.POISON));
-		assertEquals(true,
-			OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.BURN));
-		assertEquals(true,
-			OverheadsHealthBarRenderer.isHealthDamageHitsplat(
-				net.runelite.api.HitsplatID.DAMAGE_OTHER_POISE));
+				OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.DAMAGE_OTHER_POISE));
+		assertEquals(false, OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.HEAL));
 		assertEquals(false,
-			OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.HEAL));
-		assertEquals(false,
-			OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.PRAYER_DRAIN));
+				OverheadsHealthBarRenderer.isHealthDamageHitsplat(net.runelite.api.HitsplatID.PRAYER_DRAIN));
 	}
 
 	@Test
 	public void damageTrailOccupiesOnlyRecentlyLostHealth()
 	{
-		assertEquals(
-			new Rectangle2D.Double(3.0, 0.0, 3.0, 4.0),
-			OverheadsHealthBarRenderer.trailBounds(
-				0.0, 0.0, 8.0, 4.0, 3.0, 6.0,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT));
-		assertEquals(
-			new Rectangle2D.Double(2.0, 0.0, 3.0, 4.0),
-			OverheadsHealthBarRenderer.trailBounds(
-				0.0, 0.0, 8.0, 4.0, 3.0, 6.0,
-				OverheadsHealthBarFillDirection.RIGHT_TO_LEFT));
-		assertEquals(
-			new Rectangle2D.Double(0.0, 2.0, 8.0, 1.0),
-			OverheadsHealthBarRenderer.trailBounds(
-				0.0, 0.0, 8.0, 4.0, 1.0, 2.0,
-				OverheadsHealthBarFillDirection.BOTTOM_TO_TOP));
+		assertEquals(new Rectangle2D.Double(3.0, 0.0, 3.0, 4.0), OverheadsHealthBarRenderer.trailBounds(0.0, 0.0, 8.0,
+				4.0, 3.0, 6.0, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT));
+		assertEquals(new Rectangle2D.Double(2.0, 0.0, 3.0, 4.0), OverheadsHealthBarRenderer.trailBounds(0.0, 0.0, 8.0,
+				4.0, 3.0, 6.0, OverheadsHealthBarFillDirection.RIGHT_TO_LEFT));
+		assertEquals(new Rectangle2D.Double(0.0, 2.0, 8.0, 1.0), OverheadsHealthBarRenderer.trailBounds(0.0, 0.0, 8.0,
+				4.0, 1.0, 2.0, OverheadsHealthBarFillDirection.BOTTOM_TO_TOP));
 	}
 
 	@Test
 	public void healthSegmentsAnchorToTheFillOrigin()
 	{
-		assertArrayEquals(
-			new double[]{8.0, 16.0, 24.0},
-			OverheadsHealthBarRenderer.healthSegmentPositions(
-				30.0,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				30,
-				8),
-			0.000001);
-		assertArrayEquals(
-			new double[]{22.0, 14.0, 6.0},
-			OverheadsHealthBarRenderer.healthSegmentPositions(
-				30.0,
-				OverheadsHealthBarFillDirection.RIGHT_TO_LEFT,
-				30,
-				8),
-			0.000001);
-		assertArrayEquals(
-			new double[]{22.0, 14.0, 6.0},
-			OverheadsHealthBarRenderer.healthSegmentPositions(
-				30.0,
-				OverheadsHealthBarFillDirection.BOTTOM_TO_TOP,
-				30,
-				8),
-			0.000001);
+		assertArrayEquals(new double[] { 8.0, 16.0, 24.0 }, OverheadsHealthBarRenderer.healthSegmentPositions(30.0,
+				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT, 30, 8), 0.000001);
+		assertArrayEquals(new double[] { 22.0, 14.0, 6.0 }, OverheadsHealthBarRenderer.healthSegmentPositions(30.0,
+				OverheadsHealthBarFillDirection.RIGHT_TO_LEFT, 30, 8), 0.000001);
+		assertArrayEquals(new double[] { 22.0, 14.0, 6.0 }, OverheadsHealthBarRenderer.healthSegmentPositions(30.0,
+				OverheadsHealthBarFillDirection.BOTTOM_TO_TOP, 30, 8), 0.000001);
 	}
 
 	@Test
 	public void healthSegmentSourceUsesExactHpAndExplicitFallbackModes()
 	{
-		assertEquals(
-			99,
-			OverheadsHealthBarRenderer.segmentMaximumValue(
-				OverheadsHealthBarSegmentValueMode.EXACT_HP_WITH_PUBLIC_FALLBACK,
-				99,
-				30));
-		assertEquals(
-			30,
-			OverheadsHealthBarRenderer.segmentMaximumValue(
-				OverheadsHealthBarSegmentValueMode.EXACT_HP_WITH_PUBLIC_FALLBACK,
-				null,
-				30));
-		assertEquals(
-			0,
-			OverheadsHealthBarRenderer.segmentMaximumValue(
-				OverheadsHealthBarSegmentValueMode.EXACT_HP_ONLY,
-				null,
-				30));
-		assertEquals(
-			30,
-			OverheadsHealthBarRenderer.segmentMaximumValue(
-				OverheadsHealthBarSegmentValueMode.PUBLIC_SCALE,
-				99,
-				30));
-		assertArrayEquals(
-			new double[]{10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0},
-			OverheadsHealthBarRenderer.healthSegmentPositions(
-				99.0,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				99,
-				10),
-			0.000001);
+		assertEquals(99, OverheadsHealthBarRenderer
+				.segmentMaximumValue(OverheadsHealthBarSegmentValueMode.EXACT_HP_WITH_PUBLIC_FALLBACK, 99, 30));
+		assertEquals(30, OverheadsHealthBarRenderer
+				.segmentMaximumValue(OverheadsHealthBarSegmentValueMode.EXACT_HP_WITH_PUBLIC_FALLBACK, null, 30));
+		assertEquals(0, OverheadsHealthBarRenderer.segmentMaximumValue(OverheadsHealthBarSegmentValueMode.EXACT_HP_ONLY,
+				null, 30));
+		assertEquals(30, OverheadsHealthBarRenderer.segmentMaximumValue(OverheadsHealthBarSegmentValueMode.PUBLIC_SCALE,
+				99, 30));
+		assertArrayEquals(new double[] { 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0 },
+				OverheadsHealthBarRenderer.healthSegmentPositions(99.0, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+						99, 10),
+				0.000001);
 	}
 
 	@Test
@@ -898,14 +645,10 @@ public class OverheadsHealthBarRendererTest
 	{
 		Color normal = new Color(10, 20, 30, 140);
 		Color poisoned = new Color(50, 60, 70, 180);
-		assertSame(normal,
-			OverheadsHealthBarRenderer.frontColorFor(false, 5, normal, poisoned));
-		assertSame(normal,
-			OverheadsHealthBarRenderer.frontColorFor(true, 0, normal, poisoned));
-		assertSame(poisoned,
-			OverheadsHealthBarRenderer.frontColorFor(true, 1, normal, poisoned));
-		assertSame(poisoned,
-			OverheadsHealthBarRenderer.frontColorFor(true, 1_000_003, normal, poisoned));
+		assertSame(normal, OverheadsHealthBarRenderer.frontColorFor(false, 5, normal, poisoned));
+		assertSame(normal, OverheadsHealthBarRenderer.frontColorFor(true, 0, normal, poisoned));
+		assertSame(poisoned, OverheadsHealthBarRenderer.frontColorFor(true, 1, normal, poisoned));
+		assertSame(poisoned, OverheadsHealthBarRenderer.frontColorFor(true, 1_000_003, normal, poisoned));
 	}
 
 	@Test
@@ -914,14 +657,9 @@ public class OverheadsHealthBarRendererTest
 		OverheadsHealthBarRenderer.clearRoundedGeometryCache();
 		try
 		{
-			OverheadsHealthBarRenderer.RoundedGeometry first =
-				OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 2);
-			assertSame(
-				first,
-				OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 2));
-			assertNotSame(
-				first,
-				OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 3));
+			OverheadsHealthBarRenderer.RoundedGeometry first = OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 2);
+			assertSame(first, OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 2));
+			assertNotSame(first, OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 3));
 			assertEquals(2, OverheadsHealthBarRenderer.roundedGeometryCacheSize());
 		}
 		finally
@@ -954,8 +692,8 @@ public class OverheadsHealthBarRendererTest
 	public void rendererCacheClearAlsoClearsRoundedGeometry()
 	{
 		OverheadsHealthBarRenderer.clearRoundedGeometryCache();
-		OverheadsHealthBarRenderer renderer =
-			new OverheadsHealthBarRenderer(org.mockito.Mockito.mock(net.runelite.api.Client.class), null);
+		OverheadsHealthBarRenderer renderer = new OverheadsHealthBarRenderer(
+				org.mockito.Mockito.mock(net.runelite.api.Client.class), null);
 		OverheadsHealthBarRenderer.roundedGeometry(30, 8, 4, 2);
 		renderer.damageTrailState(null, 100L).update(1.0, 30, 100L, 400, 600);
 		assertEquals(1, renderer.damageTrailStateCount());
@@ -969,8 +707,8 @@ public class OverheadsHealthBarRendererTest
 	@Test
 	public void actorRemovalClearsItsDamageTrailStateImmediately()
 	{
-		OverheadsHealthBarRenderer renderer =
-			new OverheadsHealthBarRenderer(org.mockito.Mockito.mock(net.runelite.api.Client.class), null);
+		OverheadsHealthBarRenderer renderer = new OverheadsHealthBarRenderer(
+				org.mockito.Mockito.mock(net.runelite.api.Client.class), null);
 		renderer.damageTrailState(null, 100L).update(1.0, 30, 100L, 400, 600);
 		assertEquals(1, renderer.damageTrailStateCount());
 
@@ -998,34 +736,15 @@ public class OverheadsHealthBarRendererTest
 		fillImage(expected, scene);
 		fillImage(actual, scene);
 
-		drawAbsoluteRoundedReference(
-			expected,
-			x,
-			y,
-			width,
-			height,
-			fillWidth,
-			cornerRadius,
-			borderThickness,
-			front,
-			back,
-			border);
+		drawAbsoluteRoundedReference(expected, x, y, width, height, fillWidth, cornerRadius, borderThickness, front,
+				back, border);
 
 		Graphics2D graphics = actual.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				x, y, width, height, fillWidth,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.SOLID,
-				front, front,
-				OverheadsHealthBarGradient.SOLID,
-				back, back,
-				0.5,
-				border,
-				borderThickness,
-				cornerRadius);
+			BarDrawing.drawCustomBar(graphics, x, y, width, height, fillWidth,
+					OverheadsHealthBarFillDirection.LEFT_TO_RIGHT, OverheadsHealthBarGradient.SOLID, front, front,
+					OverheadsHealthBarGradient.SOLID, back, back, 0.5, border, borderThickness, cornerRadius);
 		}
 		finally
 		{
@@ -1033,8 +752,8 @@ public class OverheadsHealthBarRendererTest
 		}
 
 		assertArrayEquals(
-			expected.getRGB(0, 0, expected.getWidth(), expected.getHeight(), null, 0, expected.getWidth()),
-			actual.getRGB(0, 0, actual.getWidth(), actual.getHeight(), null, 0, actual.getWidth()));
+				expected.getRGB(0, 0, expected.getWidth(), expected.getHeight(), null, 0, expected.getWidth()),
+				actual.getRGB(0, 0, actual.getWidth(), actual.getHeight(), null, 0, actual.getWidth()));
 	}
 
 	private static void fillImage(BufferedImage image, Color color)
@@ -1051,40 +770,22 @@ public class OverheadsHealthBarRendererTest
 		}
 	}
 
-	private static BufferedImage renderCoordinateMode(
-		OverheadsHealthBarGradientCoordinates coordinates)
+	private static BufferedImage renderCoordinateMode(OverheadsHealthBarGradientCoordinates coordinates)
 	{
 		return renderCoordinateMode(coordinates, coordinates);
 	}
 
-	private static BufferedImage renderCoordinateMode(
-		OverheadsHealthBarGradientCoordinates frontCoordinates,
-		OverheadsHealthBarGradientCoordinates backCoordinates)
+	private static BufferedImage renderCoordinateMode(OverheadsHealthBarGradientCoordinates frontCoordinates,
+			OverheadsHealthBarGradientCoordinates backCoordinates)
 	{
 		BufferedImage image = new BufferedImage(10, 3, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D graphics = image.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				0.0, 0.0, 10.0, 3.0, 5.0,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.HORIZONTAL,
-				Color.RED, Color.BLUE,
-				OverheadsHealthBarGradient.HORIZONTAL,
-				Color.RED, Color.BLUE,
-				0.5,
-				frontCoordinates,
-				backCoordinates,
-				5.0,
-				new Color(0, 0, 0, 0),
-				0,
-				1,
-				new Color(0, 0, 0, 0),
-				0.0,
-				new Color(0, 0, 0, 0),
-				0.0,
-				0.0);
+			BarDrawing.drawCustomBar(graphics, 0.0, 0.0, 10.0, 3.0, 5.0, OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
+					OverheadsHealthBarGradient.HORIZONTAL, Color.RED, Color.BLUE, OverheadsHealthBarGradient.HORIZONTAL,
+					Color.RED, Color.BLUE, 0.5, frontCoordinates, backCoordinates, 5.0, new Color(0, 0, 0, 0), 0, 1,
+					new Color(0, 0, 0, 0), 0.0, new Color(0, 0, 0, 0), 0.0, 0.0);
 		}
 		finally
 		{
@@ -1093,36 +794,18 @@ public class OverheadsHealthBarRendererTest
 		return image;
 	}
 
-	private static BufferedImage renderHealthBased(
-		boolean front,
-		double healthFraction,
-		Color first,
-		Color second)
+	private static BufferedImage renderHealthBased(boolean front, double healthFraction, Color first, Color second)
 	{
 		BufferedImage image = new BufferedImage(4, 3, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D graphics = image.createGraphics();
 		try
 		{
-			OverheadsHealthBarRenderer.drawCustomBar(
-				graphics,
-				0.0, 0.0, 4.0, 3.0, front ? 4.0 : 0.0,
-				OverheadsHealthBarFillDirection.LEFT_TO_RIGHT,
-				OverheadsHealthBarGradient.HEALTH_BASED,
-				first, second,
-				OverheadsHealthBarGradient.HEALTH_BASED,
-				first, second,
-				healthFraction,
-				OverheadsHealthBarGradientCoordinates.FULL_BAR,
-				OverheadsHealthBarGradientCoordinates.SEGMENT,
-				front ? 4.0 : 0.0,
-				new Color(0, 0, 0, 0),
-				0,
-				1,
-				new Color(0, 0, 0, 0),
-				0.0,
-				new Color(0, 0, 0, 0),
-				0.0,
-				0.0);
+			BarDrawing.drawCustomBar(graphics, 0.0, 0.0, 4.0, 3.0, front ? 4.0 : 0.0,
+					OverheadsHealthBarFillDirection.LEFT_TO_RIGHT, OverheadsHealthBarGradient.HEALTH_BASED, first,
+					second, OverheadsHealthBarGradient.HEALTH_BASED, first, second, healthFraction,
+					OverheadsHealthBarGradientCoordinates.FULL_BAR, OverheadsHealthBarGradientCoordinates.SEGMENT,
+					front ? 4.0 : 0.0, new Color(0, 0, 0, 0), 0, 1, new Color(0, 0, 0, 0), 0.0, new Color(0, 0, 0, 0),
+					0.0, 0.0);
 		}
 		finally
 		{
@@ -1142,33 +825,16 @@ public class OverheadsHealthBarRendererTest
 		assertEquals(true, alpha > 0 && alpha < 255);
 	}
 
-	private static void drawAbsoluteRoundedReference(
-		BufferedImage image,
-		int x,
-		int y,
-		int width,
-		int height,
-		int fillWidth,
-		int cornerRadius,
-		int borderThickness,
-		Color front,
-		Color back,
-		Color border)
+	private static void drawAbsoluteRoundedReference(BufferedImage image, int x, int y, int width, int height,
+			int fillWidth, int cornerRadius, int borderThickness, Color front, Color back, Color border)
 	{
-		Shape inner = new RoundRectangle2D.Double(
-			x,
-			y,
-			width,
-			height,
-			cornerRadius * 2,
-			cornerRadius * 2);
+		Shape inner = new RoundRectangle2D.Double(x, y, width, height, cornerRadius * 2, cornerRadius * 2);
 		Graphics2D barGraphics = image.createGraphics();
 		try
 		{
 			enableShapeAntialiasing(barGraphics);
 			Area backArea = new Area(inner);
-			backArea.intersect(new Area(new Rectangle2D.Double(
-				x + fillWidth, y, width - fillWidth, height)));
+			backArea.intersect(new Area(new Rectangle2D.Double(x + fillWidth, y, width - fillWidth, height)));
 			barGraphics.setColor(back);
 			barGraphics.fill(backArea);
 			Area frontArea = new Area(inner);
@@ -1182,13 +848,9 @@ public class OverheadsHealthBarRendererTest
 		}
 
 		Area borderArea = new Area(inner);
-		borderArea.subtract(new Area(new RoundRectangle2D.Double(
-			x + borderThickness,
-			y + borderThickness,
-			width - borderThickness * 2,
-			height - borderThickness * 2,
-			Math.max(0, cornerRadius - borderThickness) * 2,
-			Math.max(0, cornerRadius - borderThickness) * 2)));
+		borderArea.subtract(new Area(new RoundRectangle2D.Double(x + borderThickness, y + borderThickness,
+				width - borderThickness * 2, height - borderThickness * 2,
+				Math.max(0, cornerRadius - borderThickness) * 2, Math.max(0, cornerRadius - borderThickness) * 2)));
 		Graphics2D borderGraphics = image.createGraphics();
 		try
 		{

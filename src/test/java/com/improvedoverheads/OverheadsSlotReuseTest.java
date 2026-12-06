@@ -25,10 +25,8 @@ public class OverheadsSlotReuseTest
 	{
 		OverheadsHitsplat old = hitsplat(4, 100, 0, false);
 
-		assertNull(OverheadsPlugin.findTimedReuseVictim(
-			Arrays.asList(old), 127, 28, false, false));
-		assertSame(old, OverheadsPlugin.findTimedReuseVictim(
-			Arrays.asList(old), 128, 28, false, false));
+		assertNull(OverheadsPlugin.findTimedReuseVictim(Arrays.asList(old), 127, 28, false, false));
+		assertSame(old, OverheadsPlugin.findTimedReuseVictim(Arrays.asList(old), 128, 28, false, false));
 		assertEquals(4, old.getPosition());
 	}
 
@@ -39,14 +37,12 @@ public class OverheadsSlotReuseTest
 		OverheadsHitsplat old = hitsplat(0, 100, 0, false);
 		hitsplats.add(old);
 
-		OverheadsHitsplat victim = OverheadsPlugin.findTimedReuseVictim(
-			hitsplats, 128, 28, false, false);
+		OverheadsHitsplat victim = OverheadsPlugin.findTimedReuseVictim(hitsplats, 128, 28, false, false);
 		assertSame(old, victim);
 		hitsplats.remove(victim);
 		hitsplats.add(hitsplat(0, 128, 1, false));
 
-		assertNull(OverheadsPlugin.findTimedReuseVictim(
-			hitsplats, 128, 28, false, false));
+		assertNull(OverheadsPlugin.findTimedReuseVictim(hitsplats, 128, 28, false, false));
 	}
 
 	@Test
@@ -57,9 +53,9 @@ public class OverheadsSlotReuseTest
 		OverheadsHitsplat laterSequence = hitsplat(2, 100, 2, false);
 
 		assertSame(olderDisplay, OverheadsPlugin.findTimedReuseVictim(
-			Arrays.asList(firstSequence, olderDisplay, laterSequence), 130, 28, false, false));
-		assertSame(firstSequence, OverheadsPlugin.findTimedReuseVictim(
-			Arrays.asList(laterSequence, firstSequence), 130, 28, false, false));
+				Arrays.asList(firstSequence, olderDisplay, laterSequence), 130, 28, false, false));
+		assertSame(firstSequence, OverheadsPlugin.findTimedReuseVictim(Arrays.asList(laterSequence, firstSequence), 130,
+				28, false, false));
 	}
 
 	@Test
@@ -69,12 +65,9 @@ public class OverheadsSlotReuseTest
 		OverheadsHitsplat nonMine = hitsplat(1, 90, 1, false);
 		List<OverheadsHitsplat> hitsplats = Arrays.asList(olderMine, nonMine);
 
-		assertSame(nonMine, OverheadsPlugin.findTimedReuseVictim(
-			hitsplats, 130, 28, true, true));
-		assertSame(olderMine, OverheadsPlugin.findTimedReuseVictim(
-			hitsplats, 130, 28, true, false));
-		assertSame(olderMine, OverheadsPlugin.findTimedReuseVictim(
-			hitsplats, 130, 28, false, true));
+		assertSame(nonMine, OverheadsPlugin.findTimedReuseVictim(hitsplats, 130, 28, true, true));
+		assertSame(olderMine, OverheadsPlugin.findTimedReuseVictim(hitsplats, 130, 28, true, false));
+		assertSame(olderMine, OverheadsPlugin.findTimedReuseVictim(hitsplats, 130, 28, false, true));
 	}
 
 	@Test
@@ -84,22 +77,10 @@ public class OverheadsSlotReuseTest
 		assertEquals(140, OverheadsPlugin.reuseAgeStartsOnGameCycle(140, 100));
 	}
 
-	private static OverheadsHitsplat hitsplat(
-		int position,
-		int reuseAgeStartsOnGameCycle,
-		long sequence,
-		boolean mine)
+	private static OverheadsHitsplat hitsplat(int position, int reuseAgeStartsOnGameCycle, long sequence, boolean mine)
 	{
-		return new OverheadsHitsplat(
-			0,
-			10,
-			position,
-			reuseAgeStartsOnGameCycle,
-			reuseAgeStartsOnGameCycle,
-			reuseAgeStartsOnGameCycle,
-			reuseAgeStartsOnGameCycle + 100,
-			reuseAgeStartsOnGameCycle + 200,
-			sequence,
-			mine);
+		return new OverheadsHitsplat(0, 10, position, reuseAgeStartsOnGameCycle, reuseAgeStartsOnGameCycle,
+				reuseAgeStartsOnGameCycle, reuseAgeStartsOnGameCycle + 100, reuseAgeStartsOnGameCycle + 200, sequence,
+				mine);
 	}
 }

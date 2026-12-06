@@ -2,10 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsLayoutShape
 {
-	HEXAGONAL("Hexagonal"),
-	DIAMOND("Diamond"),
-	GRID("Grid"),
-	X("X");
+	HEXAGONAL("Hexagonal"), DIAMOND("Diamond"), GRID("Grid"), X("X");
 
 	private final String name;
 

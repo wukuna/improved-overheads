@@ -2,9 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsHealthScaleMode
 {
-	FIXED("Fixed"),
-	THRESHOLD("Threshold"),
-	DYNAMIC("Dynamic");
+	FIXED("Fixed"), THRESHOLD("Threshold"), DYNAMIC("Dynamic");
 
 	private final String displayName;
 

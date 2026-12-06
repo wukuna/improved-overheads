@@ -2,21 +2,18 @@ package com.improvedoverheads;
 
 public enum OverheadsPosition
 {
-    ABOVE("Above"),
-    BELOW("Below"),
-    LEFT("Left"),
-    RIGHT("Right");
+	ABOVE("Above"), BELOW("Below"), LEFT("Left"), RIGHT("Right");
 
-    private final String label;
+	private final String label;
 
-    OverheadsPosition(String label)
-    {
-        this.label = label;
-    }
+	OverheadsPosition(String label)
+	{
+		this.label = label;
+	}
 
-    @Override
-    public String toString()
-    {
-        return label;
-    }
+	@Override
+	public String toString()
+	{
+		return label;
+	}
 }

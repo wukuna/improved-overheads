@@ -2,9 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsLayoutBehavior
 {
-	INCREMENTAL("Incremental"),
-	SYMMETRIC("Symmetrical"),
-	RANDOM("Random");
+	INCREMENTAL("Incremental"), SYMMETRIC("Symmetrical"), RANDOM("Random");
 
 	private final String name;
 

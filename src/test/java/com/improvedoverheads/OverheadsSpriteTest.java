@@ -63,18 +63,14 @@ public class OverheadsSpriteTest
 		BufferedImage source = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
 		OverheadsSprite sprite = new OverheadsSprite(source, 0, 0);
 
-		assertSame(
-			source,
-			sprite.getImageForScaling(OverheadsSpriteScalingMode.XBR, 2, 2));
+		assertSame(source, sprite.getImageForScaling(OverheadsSpriteScalingMode.XBR, 2, 2));
 		BufferedImage first = sprite.getImageForScaling(OverheadsSpriteScalingMode.XBR, 3, 3);
 		BufferedImage second = sprite.getImageForScaling(OverheadsSpriteScalingMode.XBR, 4, 4);
 
 		assertEquals(4, first.getWidth());
 		assertEquals(4, first.getHeight());
 		assertSame(first, second);
-		assertSame(
-			source,
-			sprite.getImageForScaling(OverheadsSpriteScalingMode.BICUBIC, 4, 4));
+		assertSame(source, sprite.getImageForScaling(OverheadsSpriteScalingMode.BICUBIC, 4, 4));
 	}
 
 	@Test
@@ -87,13 +83,7 @@ public class OverheadsSpriteTest
 		Graphics2D graphics = destination.createGraphics();
 		try
 		{
-			OverheadsOverlay.drawScaledSprite(
-				graphics,
-				sprite,
-				4,
-				5,
-				200,
-				OverheadsSpriteScalingMode.XBR);
+			OverheadsOverlay.drawScaledSprite(graphics, sprite, 4, 5, 200, OverheadsSpriteScalingMode.XBR);
 		}
 		finally
 		{

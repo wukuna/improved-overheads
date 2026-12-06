@@ -2,10 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsHealthBarGradient
 {
-	SOLID("Solid"),
-	HORIZONTAL("Horizontal"),
-	VERTICAL("Vertical"),
-	HEALTH_BASED("Health based");
+	SOLID("Solid"), HORIZONTAL("Horizontal"), VERTICAL("Vertical"), HEALTH_BASED("Health based");
 
 	private final String displayName;
 

@@ -17,7 +17,8 @@ public class OverheadsRetryCacheTest
 
 		assertNull(cache.get(1, 0, ignored -> loads.getAndIncrement() == 0 ? null : "loaded", Objects::isNull));
 		assertNull(cache.get(1, 9, ignored -> "unexpected", Objects::isNull));
-		assertEquals("loaded", cache.get(1, 10, ignored -> loads.getAndIncrement() == 0 ? null : "loaded", Objects::isNull));
+		assertEquals("loaded",
+				cache.get(1, 10, ignored -> loads.getAndIncrement() == 0 ? null : "loaded", Objects::isNull));
 		assertEquals("loaded", cache.get(1, 100, ignored -> "unexpected", Objects::isNull));
 		assertEquals(2, loads.get());
 	}

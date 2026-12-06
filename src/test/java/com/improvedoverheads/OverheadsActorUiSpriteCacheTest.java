@@ -30,13 +30,11 @@ public class OverheadsActorUiSpriteCacheTest
 		AtomicInteger secondConversions = new AtomicInteger();
 		OverheadsActorUiSpriteCache.SpriteSource first = source(firstConversions, 2, 3, 4, 5, 1, 2);
 		OverheadsActorUiSpriteCache.SpriteSource second = source(secondConversions, 6, 7, 8, 9, 3, 4);
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			gameCycle::get,
-			archiveId ->
-			{
-				groupLoads.incrementAndGet();
-				return new OverheadsActorUiSpriteCache.SpriteSource[]{first, second};
-			});
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(gameCycle::get, archiveId ->
+		{
+			groupLoads.incrementAndGet();
+			return new OverheadsActorUiSpriteCache.SpriteSource[] { first, second };
+		});
 
 		OverheadsSprite loadedSecond = cache.get(ARCHIVE_ID, 1);
 
@@ -63,13 +61,10 @@ public class OverheadsActorUiSpriteCacheTest
 		AtomicInteger gameCycle = new AtomicInteger();
 		AtomicInteger groupLoads = new AtomicInteger();
 		AtomicInteger conversions = new AtomicInteger();
-		OverheadsActorUiSpriteCache.SpriteSource recovered = source(
-			conversions, 3, 4, 5, 6, 1, 2);
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			gameCycle::get,
-			archiveId -> groupLoads.getAndIncrement() == 0
-				? new OverheadsActorUiSpriteCache.SpriteSource[]{null}
-				: new OverheadsActorUiSpriteCache.SpriteSource[]{recovered});
+		OverheadsActorUiSpriteCache.SpriteSource recovered = source(conversions, 3, 4, 5, 6, 1, 2);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(gameCycle::get,
+				archiveId -> groupLoads.getAndIncrement() == 0 ? new OverheadsActorUiSpriteCache.SpriteSource[] { null }
+						: new OverheadsActorUiSpriteCache.SpriteSource[] { recovered });
 
 		assertNull(cache.get(ARCHIVE_ID, 0));
 		gameCycle.set(9);
@@ -89,13 +84,10 @@ public class OverheadsActorUiSpriteCacheTest
 		AtomicInteger gameCycle = new AtomicInteger();
 		AtomicInteger groupLoads = new AtomicInteger();
 		AtomicInteger conversions = new AtomicInteger();
-		OverheadsActorUiSpriteCache.SpriteSource recovered = source(
-			conversions, 1, 1, 1, 1, 0, 0);
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			gameCycle::get,
-			archiveId -> groupLoads.getAndIncrement() == 0
-				? null
-				: new OverheadsActorUiSpriteCache.SpriteSource[]{recovered});
+		OverheadsActorUiSpriteCache.SpriteSource recovered = source(conversions, 1, 1, 1, 1, 0, 0);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(gameCycle::get,
+				archiveId -> groupLoads.getAndIncrement() == 0 ? null
+						: new OverheadsActorUiSpriteCache.SpriteSource[] { recovered });
 
 		assertNull(cache.get(ARCHIVE_ID, 0));
 		gameCycle.set(9);
@@ -114,10 +106,8 @@ public class OverheadsActorUiSpriteCacheTest
 		Map<Integer, SpritePixels> overrides = new HashMap<>();
 		TestSpritePixels firstSource = new TestSpritePixels(image(2, 3, Color.RED));
 		overrides.put(spriteId, firstSource);
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			archiveId -> null,
-			() -> overrides);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0, archiveId -> null,
+				() -> overrides);
 
 		OverheadsSprite first = cache.getResourcePackOverride(spriteId);
 
@@ -148,10 +138,8 @@ public class OverheadsActorUiSpriteCacheTest
 		Map<Integer, SpritePixels> overrides = new HashMap<>();
 		TestSpritePixels source = new TestSpritePixels(image(1, 1, Color.RED));
 		overrides.put(spriteId, source);
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			archiveId -> null,
-			() -> overrides);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0, archiveId -> null,
+				() -> overrides);
 
 		OverheadsSprite first = cache.getResourcePackOverride(spriteId);
 		cache.clear();
@@ -167,34 +155,20 @@ public class OverheadsActorUiSpriteCacheTest
 	public void resourcePackPrayerBackgroundPreservesSourceResolutionAndTogglesLive()
 	{
 		final int spriteId = SpriteID.Prayeron.PROTECT_FROM_MELEE;
-		OverheadsSprite nativePrayer = new OverheadsSprite(
-			image(25, 25, Color.MAGENTA),
-			25,
-			25,
-			0,
-			0);
-		OverheadsSprite background = new OverheadsSprite(
-			image(34, 34, Color.GREEN),
-			0,
-			0);
+		OverheadsSprite nativePrayer = new OverheadsSprite(image(25, 25, Color.MAGENTA), 25, 25, 0, 0);
+		OverheadsSprite background = new OverheadsSprite(image(34, 34, Color.GREEN), 0, 0);
 		BufferedImage foregroundImage = new BufferedImage(30, 30, BufferedImage.TYPE_INT_ARGB);
 		foregroundImage.setRGB(0, 0, Color.RED.getRGB());
 		foregroundImage.setRGB(14, 14, Color.BLUE.getRGB());
 		foregroundImage.setRGB(29, 29, Color.RED.getRGB());
 
 		Map<Integer, OverheadsActorUiSpriteCache.SpriteSource[]> groups = new HashMap<>();
-		groups.put(
-			SpriteID.HEADICONS_PRAYER,
-			new OverheadsActorUiSpriteCache.SpriteSource[]{source(nativePrayer)});
-		groups.put(
-			SpriteID.Prayerglow.ACTIVATED,
-			new OverheadsActorUiSpriteCache.SpriteSource[]{source(background)});
+		groups.put(SpriteID.HEADICONS_PRAYER, new OverheadsActorUiSpriteCache.SpriteSource[] { source(nativePrayer) });
+		groups.put(SpriteID.Prayerglow.ACTIVATED,
+				new OverheadsActorUiSpriteCache.SpriteSource[] { source(background) });
 		Map<Integer, SpritePixels> overrides = new HashMap<>();
 		overrides.put(spriteId, new TestSpritePixels(foregroundImage));
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			groups::get,
-			() -> overrides);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0, groups::get, () -> overrides);
 
 		OverheadsSprite composed = cache.getPrayerIcon(0, spriteId, true);
 
@@ -240,14 +214,11 @@ public class OverheadsActorUiSpriteCacheTest
 		source.setOffsetX(1);
 		source.setOffsetY(2);
 		overrides.put(spriteId, source);
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			archiveId ->
-			{
-				groupLoads.incrementAndGet();
-				return null;
-			},
-			() -> overrides);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0, archiveId ->
+		{
+			groupLoads.incrementAndGet();
+			return null;
+		}, () -> overrides);
 
 		OverheadsSprite foreground = cache.getPrayerIcon(0, spriteId, false);
 
@@ -264,27 +235,15 @@ public class OverheadsActorUiSpriteCacheTest
 	public void resourcePackPrayerCompositeTracksLiveReplacementAndRemoval()
 	{
 		final int spriteId = SpriteID.Prayeron.PROTECT_FROM_MELEE;
-		OverheadsSprite nativePrayer = new OverheadsSprite(
-			image(25, 25, Color.MAGENTA),
-			0,
-			0);
-		OverheadsSprite background = new OverheadsSprite(
-			image(34, 34, Color.GREEN),
-			0,
-			0);
+		OverheadsSprite nativePrayer = new OverheadsSprite(image(25, 25, Color.MAGENTA), 0, 0);
+		OverheadsSprite background = new OverheadsSprite(image(34, 34, Color.GREEN), 0, 0);
 		Map<Integer, OverheadsActorUiSpriteCache.SpriteSource[]> groups = new HashMap<>();
-		groups.put(
-			SpriteID.HEADICONS_PRAYER,
-			new OverheadsActorUiSpriteCache.SpriteSource[]{source(nativePrayer)});
-		groups.put(
-			SpriteID.Prayerglow.ACTIVATED,
-			new OverheadsActorUiSpriteCache.SpriteSource[]{source(background)});
+		groups.put(SpriteID.HEADICONS_PRAYER, new OverheadsActorUiSpriteCache.SpriteSource[] { source(nativePrayer) });
+		groups.put(SpriteID.Prayerglow.ACTIVATED,
+				new OverheadsActorUiSpriteCache.SpriteSource[] { source(background) });
 		Map<Integer, SpritePixels> overrides = new HashMap<>();
 		overrides.put(spriteId, new TestSpritePixels(image(30, 30, Color.RED)));
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			groups::get,
-			() -> overrides);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0, groups::get, () -> overrides);
 
 		OverheadsSprite first = cache.getPrayerIcon(0, spriteId, true);
 		assertSame(first, cache.getPrayerIcon(0, spriteId, true));
@@ -304,10 +263,8 @@ public class OverheadsActorUiSpriteCacheTest
 		final int spriteId = SpriteID.Prayeron.PROTECT_FROM_MELEE;
 		Map<Integer, SpritePixels> overrides = new HashMap<>();
 		overrides.put(spriteId, new TestSpritePixels(image(30, 30, Color.RED)));
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			archiveId -> null,
-			() -> overrides);
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0, archiveId -> null,
+				() -> overrides);
 
 		OverheadsSprite foreground = cache.getPrayerIcon(0, spriteId, true);
 
@@ -319,28 +276,20 @@ public class OverheadsActorUiSpriteCacheTest
 	public void resourcePackPrayerCompositeTracksLiveBackgroundReplacement()
 	{
 		final int spriteId = SpriteID.Prayeron.PROTECT_FROM_MELEE;
-		OverheadsSprite nativeBackground = new OverheadsSprite(
-			image(34, 34, Color.GREEN),
-			0,
-			0);
+		OverheadsSprite nativeBackground = new OverheadsSprite(image(34, 34, Color.GREEN), 0, 0);
 		Map<Integer, SpritePixels> overrides = new HashMap<>();
 		overrides.put(spriteId, new TestSpritePixels(image(30, 30, Color.RED)));
-		overrides.put(
-			SpriteID.Prayerglow.ACTIVATED,
-			new TestSpritePixels(image(34, 34, Color.BLUE)));
-		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(
-			() -> 0,
-			archiveId -> archiveId == SpriteID.Prayerglow.ACTIVATED
-				? new OverheadsActorUiSpriteCache.SpriteSource[]{source(nativeBackground)}
-				: null,
-			() -> overrides);
+		overrides.put(SpriteID.Prayerglow.ACTIVATED, new TestSpritePixels(image(34, 34, Color.BLUE)));
+		OverheadsActorUiSpriteCache cache = new OverheadsActorUiSpriteCache(() -> 0,
+				archiveId -> archiveId == SpriteID.Prayerglow.ACTIVATED
+						? new OverheadsActorUiSpriteCache.SpriteSource[] { source(nativeBackground) }
+						: null,
+				() -> overrides);
 
 		OverheadsSprite first = cache.getPrayerIcon(0, spriteId, true);
 		assertEquals(Color.BLUE.getRGB(), first.getImage().getRGB(0, 0));
 
-		overrides.put(
-			SpriteID.Prayerglow.ACTIVATED,
-			new TestSpritePixels(image(34, 34, Color.YELLOW)));
+		overrides.put(SpriteID.Prayerglow.ACTIVATED, new TestSpritePixels(image(34, 34, Color.YELLOW)));
 		OverheadsSprite second = cache.getPrayerIcon(0, spriteId, true);
 		assertNotSame(first, second);
 		assertEquals(Color.YELLOW.getRGB(), second.getImage().getRGB(0, 0));
@@ -351,24 +300,14 @@ public class OverheadsActorUiSpriteCacheTest
 		assertEquals(Color.GREEN.getRGB(), third.getImage().getRGB(0, 0));
 	}
 
-	private static OverheadsActorUiSpriteCache.SpriteSource source(
-		AtomicInteger conversions,
-		int width,
-		int height,
-		int maxWidth,
-		int maxHeight,
-		int offsetX,
-		int offsetY)
+	private static OverheadsActorUiSpriteCache.SpriteSource source(AtomicInteger conversions, int width, int height,
+			int maxWidth, int maxHeight, int offsetX, int offsetY)
 	{
 		return new OverheadsActorUiSpriteCache.SpriteSource(() ->
 		{
 			conversions.incrementAndGet();
-			return new OverheadsSprite(
-				new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB),
-				maxWidth,
-				maxHeight,
-				offsetX,
-				offsetY);
+			return new OverheadsSprite(new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB), maxWidth,
+					maxHeight, offsetX, offsetY);
 		});
 	}
 

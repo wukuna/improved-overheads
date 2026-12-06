@@ -2,20 +2,18 @@ package com.improvedoverheads;
 
 public enum OverheadsHitsplatStyle
 {
-    OSRS("OSRS"),
-    MODERN("Modern"),
-    NUMBERS("Numbers only");
+	OSRS("OSRS"), MODERN("Modern"), NUMBERS("Numbers only");
 
-    private final String label;
+	private final String label;
 
-    OverheadsHitsplatStyle(String label)
-    {
-        this.label = label;
-    }
+	OverheadsHitsplatStyle(String label)
+	{
+		this.label = label;
+	}
 
-    @Override
-    public String toString()
-    {
-        return label;
-    }
+	@Override
+	public String toString()
+	{
+		return label;
+	}
 }

@@ -31,21 +31,31 @@ public class OverheadsLayoutTest
 	@Test
 	public void symmetricBehaviorPairsOppositeHexSlots()
 	{
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 3, 23, -10);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 4, -23, 10);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 5, 23, 10);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 6, -23, -10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 3, 23, -10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 4, -23, 10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 5, 23, 10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 6, -23, -10);
 	}
 
 	@Test
 	public void symmetricBehaviorPairsOppositeHexSlotsOnLargerRings()
 	{
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 7, 0, -40);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 8, 0, 40);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 9, 23, -30);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 10, -23, 30);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 7, 0, -40);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 8, 0, 40);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 9, 23, -30);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 10, -23, 30);
 	}
 
 	@Test
@@ -85,12 +95,18 @@ public class OverheadsLayoutTest
 	@Test
 	public void symmetricBehaviorMirrorsWithCounterclockwiseDirection()
 	{
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 3, -23, -10);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 4, 23, 10);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 5, -23, 10);
-		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 6, 23, -10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 3, -23, -10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 4, 23, 10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 5, -23, 10);
+		assertOffset(OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.COUNTERCLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 6, 23, -10);
 	}
 
 	@Test
@@ -123,10 +139,14 @@ public class OverheadsLayoutTest
 	@Test
 	public void diamondShapeCanUseSymmetricBehavior()
 	{
-		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
-		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
-		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 3, 23, 0);
-		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 4, -23, 0);
+		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
+		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
+		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 3, 23, 0);
+		assertOffset(OverheadsLayoutShape.DIAMOND, OverheadsLayoutDirection.CLOCKWISE,
+				OverheadsLayoutBehavior.SYMMETRIC, 4, -23, 0);
 	}
 
 	@Test
@@ -181,10 +201,14 @@ public class OverheadsLayoutTest
 	@Test
 	public void gridShapeCanUseSymmetricBehavior()
 	{
-		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 1, 0, -20);
-		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 2, 0, 20);
-		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 3, 30, -20);
-		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 4, -30, 20);
+		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC,
+				1, 0, -20);
+		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC,
+				2, 0, 20);
+		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC,
+				3, 30, -20);
+		assertOffset(OverheadsLayoutShape.GRID, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC,
+				4, -30, 20);
 	}
 
 	@Test
@@ -211,10 +235,14 @@ public class OverheadsLayoutTest
 	@Test
 	public void xShapeCanUseSymmetricBehavior()
 	{
-		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 1, 23, -20);
-		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 2, -23, 20);
-		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 3, 23, 20);
-		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 4, -23, -20);
+		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 1,
+				23, -20);
+		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 2,
+				-23, 20);
+		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 3,
+				23, 20);
+		assertOffset(OverheadsLayoutShape.X, OverheadsLayoutDirection.CLOCKWISE, OverheadsLayoutBehavior.SYMMETRIC, 4,
+				-23, -20);
 	}
 
 	@Test
@@ -307,54 +335,37 @@ public class OverheadsLayoutTest
 		assertEquals(expectedY, offset.getY());
 	}
 
-	private static void assertOffset(
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		int position,
-		int expectedX,
-		int expectedY)
+	private static void assertOffset(OverheadsLayoutShape layoutShape, OverheadsLayoutDirection layoutDirection,
+			int position, int expectedX, int expectedY)
 	{
 		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection);
 		assertEquals(expectedX, offset.getX());
 		assertEquals(expectedY, offset.getY());
 	}
 
-	private static void assertOffset(
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		OverheadsLayoutBehavior layoutBehavior,
-		int position,
-		int expectedX,
-		int expectedY)
+	private static void assertOffset(OverheadsLayoutShape layoutShape, OverheadsLayoutDirection layoutDirection,
+			OverheadsLayoutBehavior layoutBehavior, int position, int expectedX, int expectedY)
 	{
-		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection, layoutBehavior, 0.0, 0.0, 0);
+		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection,
+				layoutBehavior, 0.0, 0.0, 0);
 		assertEquals(expectedX, offset.getX());
 		assertEquals(expectedY, offset.getY());
 	}
 
-	private static void assertOffset(
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		int position,
-		int minRadius,
-		int expectedX,
-		int expectedY)
+	private static void assertOffset(OverheadsLayoutShape layoutShape, OverheadsLayoutDirection layoutDirection,
+			int position, int minRadius, int expectedX, int expectedY)
 	{
-		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection, OverheadsLayoutBehavior.INCREMENTAL, 0.0, 0.0, minRadius);
+		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection,
+				OverheadsLayoutBehavior.INCREMENTAL, 0.0, 0.0, minRadius);
 		assertEquals(expectedX, offset.getX());
 		assertEquals(expectedY, offset.getY());
 	}
 
-	private static void assertOffset(
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		int position,
-		double xSpacing,
-		double ySpacing,
-		int expectedX,
-		int expectedY)
+	private static void assertOffset(OverheadsLayoutShape layoutShape, OverheadsLayoutDirection layoutDirection,
+			int position, double xSpacing, double ySpacing, int expectedX, int expectedY)
 	{
-		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection, xSpacing, ySpacing);
+		OverheadsOffset offset = OverheadsLayout.offsetFor(position, 30, 20, 7, layoutShape, layoutDirection, xSpacing,
+				ySpacing);
 		assertEquals(expectedX, offset.getX());
 		assertEquals(expectedY, offset.getY());
 	}

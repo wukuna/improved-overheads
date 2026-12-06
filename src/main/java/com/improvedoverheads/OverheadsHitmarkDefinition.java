@@ -25,19 +25,9 @@ final class OverheadsHitmarkDefinition
 	private final int[] transforms;
 	private final boolean fallbackDefinition;
 
-	private OverheadsHitmarkDefinition(
-		int firstSpriteId,
-		int middleSpriteId,
-		int secondSpriteId,
-		int lastSpriteId,
-		int textColor,
-		String textTemplate,
-		int duration,
-		int textYOffset,
-		int transformVarbit,
-		int transformVarp,
-		int[] transforms,
-		boolean fallbackDefinition)
+	private OverheadsHitmarkDefinition(int firstSpriteId, int middleSpriteId, int secondSpriteId, int lastSpriteId,
+			int textColor, String textTemplate, int duration, int textYOffset, int transformVarbit, int transformVarp,
+			int[] transforms, boolean fallbackDefinition)
 	{
 		this.firstSpriteId = firstSpriteId;
 		this.middleSpriteId = middleSpriteId;
@@ -94,11 +84,8 @@ final class OverheadsHitmarkDefinition
 
 	boolean hasRenderableContent()
 	{
-		return firstSpriteId >= 0
-			|| middleSpriteId >= 0
-			|| secondSpriteId >= 0
-			|| lastSpriteId >= 0
-			|| !textTemplate.isEmpty();
+		return firstSpriteId >= 0 || middleSpriteId >= 0 || secondSpriteId >= 0 || lastSpriteId >= 0
+				|| !textTemplate.isEmpty();
 	}
 
 	boolean isFallbackDefinition()
@@ -140,9 +127,7 @@ final class OverheadsHitmarkDefinition
 			return -1;
 		}
 
-		int index = selector >= 0 && selector < transforms.length - 1
-			? selector
-			: transforms.length - 1;
+		int index = selector >= 0 && selector < transforms.length - 1 ? selector : transforms.length - 1;
 		return transforms[index];
 	}
 
@@ -203,19 +188,8 @@ final class OverheadsHitmarkDefinition
 
 	private static OverheadsHitmarkDefinition fallback(int hitsplatType)
 	{
-		return new OverheadsHitmarkDefinition(
-			fallbackSpriteId(hitsplatType),
-			-1,
-			-1,
-			-1,
-			0xFFFFFF,
-			"%1",
-			0,
-			0,
-			-1,
-			-1,
-			null,
-			true);
+		return new OverheadsHitmarkDefinition(fallbackSpriteId(hitsplatType), -1, -1, -1, 0xFFFFFF, "%1", 0, 0, -1, -1,
+				null, true);
 	}
 
 	private static int fallbackSpriteId(int hitsplatType)
@@ -330,19 +304,8 @@ final class OverheadsHitmarkDefinition
 
 		private OverheadsHitmarkDefinition toDefinition()
 		{
-			return new OverheadsHitmarkDefinition(
-				firstSpriteId,
-				middleSpriteId,
-				secondSpriteId,
-				lastSpriteId,
-				textColor,
-				textTemplate,
-				duration,
-				textYOffset,
-				transformVarbit,
-				transformVarp,
-				transforms,
-				false);
+			return new OverheadsHitmarkDefinition(firstSpriteId, middleSpriteId, secondSpriteId, lastSpriteId,
+					textColor, textTemplate, duration, textYOffset, transformVarbit, transformVarp, transforms, false);
 		}
 
 		private static int normalizeUnsignedShort(int value)
@@ -381,18 +344,14 @@ final class OverheadsHitmarkDefinition
 		private int readMedium()
 		{
 			offset += 3;
-			return ((data[offset - 3] & 0xFF) << 16)
-				| ((data[offset - 2] & 0xFF) << 8)
-				| (data[offset - 1] & 0xFF);
+			return ((data[offset - 3] & 0xFF) << 16) | ((data[offset - 2] & 0xFF) << 8) | (data[offset - 1] & 0xFF);
 		}
 
 		private int readInt()
 		{
 			offset += 4;
-			return ((data[offset - 4] & 0xFF) << 24)
-				| ((data[offset - 3] & 0xFF) << 16)
-				| ((data[offset - 2] & 0xFF) << 8)
-				| (data[offset - 1] & 0xFF);
+			return ((data[offset - 4] & 0xFF) << 24) | ((data[offset - 3] & 0xFF) << 16)
+					| ((data[offset - 2] & 0xFF) << 8) | (data[offset - 1] & 0xFF);
 		}
 
 		private int readNullableLargeSmart()

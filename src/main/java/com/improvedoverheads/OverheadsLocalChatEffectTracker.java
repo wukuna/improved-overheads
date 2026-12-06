@@ -24,38 +24,18 @@ final class OverheadsLocalChatEffectTracker
 	private static final String PATTERN_PREFIX = "pattern";
 	private static final Color FLASH_3_DARK = new Color(0, 176, 0);
 	private static final Color FLASH_3_LIGHT = new Color(128, 255, 128);
-	private static final int[] PATTERN_COLORS = {
-		0xFFFFFF, 0xE40303, 0xFF8C00, 0xFFED00, 0x008026, 0x24408E,
-		0x732982, 0xFF218C, 0xB55690, 0x5049CC, 0xA3A3A3, 0xD52D00,
-		0xEF7627, 0xFCF434, 0x078D70, 0x21B1FF, 0x9B4F96, 0xFFAFC7,
-		0xD162A4, 0x7BADE3, 0xFF9A56, 0x26CEAA, 0x73D7EE, 0x9C59D1,
-		0x98E8C1, 0xB57EDC, 0x2C2C2C, 0x940202, 0x613915, 0xD0C100,
-		0x4A8123, 0x0038A8, 0x800080, 0xD60270, 0xA30262, 0x3D1A78
-	};
-	private static final Set<String> COLOR_PREFIXES = Set.of(
-		"yellow",
-		"red",
-		"green",
-		"cyan",
-		"purple",
-		"white",
-		"flash1",
-		"flash2",
-		"flash3",
-		"glow1",
-		"glow2",
-		"glow3",
-		"rainbow");
+	private static final int[] PATTERN_COLORS = { 0xFFFFFF, 0xE40303, 0xFF8C00, 0xFFED00, 0x008026, 0x24408E, 0x732982,
+			0xFF218C, 0xB55690, 0x5049CC, 0xA3A3A3, 0xD52D00, 0xEF7627, 0xFCF434, 0x078D70, 0x21B1FF, 0x9B4F96,
+			0xFFAFC7, 0xD162A4, 0x7BADE3, 0xFF9A56, 0x26CEAA, 0x73D7EE, 0x9C59D1, 0x98E8C1, 0xB57EDC, 0x2C2C2C,
+			0x940202, 0x613915, 0xD0C100, 0x4A8123, 0x0038A8, 0x800080, 0xD60270, 0xA30262, 0x3D1A78 };
+	private static final Set<String> COLOR_PREFIXES = Set.of("yellow", "red", "green", "cyan", "purple", "white",
+			"flash1", "flash2", "flash3", "glow1", "glow2", "glow3", "rainbow");
 
 	private final Deque<PendingEffect> pendingEffects = new ArrayDeque<>();
 	private final Map<Object, ObservedOverhead> observedOverheads = new IdentityHashMap<>();
 	private volatile ActiveEffect activeEffect;
 
-	synchronized void recordOutgoing(
-		String input,
-		int chatType,
-		boolean consumed,
-		int gameCycle)
+	synchronized void recordOutgoing(String input, int chatType, boolean consumed, int gameCycle)
 	{
 		prunePending(gameCycle);
 		if (consumed || chatType != PUBLIC_CHAT_TYPE)
@@ -73,19 +53,11 @@ final class OverheadsLocalChatEffectTracker
 		{
 			pendingEffects.removeFirst();
 		}
-		pendingEffects.addLast(new PendingEffect(
-			parsed.effect,
-			parsed.colorOverride,
-			parsed.animatedColorPrefix,
-			parsed.correlationMessages,
-			gameCycle));
+		pendingEffects.addLast(new PendingEffect(parsed.effect, parsed.colorOverride, parsed.animatedColorPrefix,
+				parsed.correlationMessages, gameCycle));
 	}
 
-	synchronized void recordOverhead(
-		Object actor,
-		Object localPlayer,
-		String overheadText,
-		int gameCycle)
+	synchronized void recordOverhead(Object actor, Object localPlayer, String overheadText, int gameCycle)
 	{
 		prunePending(gameCycle);
 		pruneObserved(gameCycle);
@@ -109,29 +81,18 @@ final class OverheadsLocalChatEffectTracker
 			if (pending.correlationMessages.contains(normalizedMessage))
 			{
 				iterator.remove();
-				if (pending.effect != null
-					|| pending.colorOverride != null
-					|| pending.animatedColorPrefix != null)
+				if (pending.effect != null || pending.colorOverride != null || pending.animatedColorPrefix != null)
 				{
-					activeEffect = new ActiveEffect(
-						actor,
-						normalizedMessage,
-						pending.effect,
-						pending.colorOverride,
-						pending.animatedColorPrefix,
-						gameCycle);
+					activeEffect = new ActiveEffect(actor, normalizedMessage, pending.effect, pending.colorOverride,
+							pending.animatedColorPrefix, gameCycle);
 				}
 				return;
 			}
 		}
 	}
 
-	synchronized MessageState messageStateFor(
-		Object actor,
-		String liveText,
-		int liveOverheadCycle,
-		int gameCycle,
-		int expectedLifetimeCycles)
+	synchronized MessageState messageStateFor(Object actor, String liveText, int liveOverheadCycle, int gameCycle,
+			int expectedLifetimeCycles)
 	{
 		pruneObserved(gameCycle);
 		String effectiveText = liveText;
@@ -164,15 +125,11 @@ final class OverheadsLocalChatEffectTracker
 		return new MessageState(effectiveText, effectiveCycle, true);
 	}
 
-	OverheadsOverheadChatEffect effectFor(
-		Object actor,
-		String overheadText,
-		OverheadsOverheadChatEffect fallback,
-		int gameCycle)
+	OverheadsOverheadChatEffect effectFor(Object actor, String overheadText, OverheadsOverheadChatEffect fallback,
+			int gameCycle)
 	{
-		OverheadsOverheadChatEffect effectiveFallback = fallback == null
-			? OverheadsOverheadChatEffect.STATIC
-			: fallback;
+		OverheadsOverheadChatEffect effectiveFallback = fallback == null ? OverheadsOverheadChatEffect.STATIC
+				: fallback;
 		ActiveEffect active = activeFor(actor, overheadText, gameCycle);
 		if (active == null || active.effect == null)
 		{
@@ -182,11 +139,7 @@ final class OverheadsLocalChatEffectTracker
 		return active.effect;
 	}
 
-	Color colorFor(
-		Object actor,
-		String overheadText,
-		Color fallback,
-		int gameCycle)
+	Color colorFor(Object actor, String overheadText, Color fallback, int gameCycle)
 	{
 		Color effectiveFallback = fallback == null ? Color.YELLOW : fallback;
 		ActiveEffect active = activeFor(actor, overheadText, gameCycle);
@@ -197,38 +150,28 @@ final class OverheadsLocalChatEffectTracker
 		Color resolved = active.colorOverride;
 		if (resolved == null && active.animatedColorPrefix != null)
 		{
-			PerGlyphColor perGlyphColor = PerGlyphColor.forPrefix(
-				active.animatedColorPrefix,
-				effectiveFallback);
+			PerGlyphColor perGlyphColor = PerGlyphColor.forPrefix(active.animatedColorPrefix, effectiveFallback);
 			if (perGlyphColor != null)
 			{
 				return perGlyphColor;
 			}
-			resolved = animatedColorForPrefix(
-				active.animatedColorPrefix,
-				gameCycle,
-				gameCycle - active.matchedOnGameCycle);
+			resolved = animatedColorForPrefix(active.animatedColorPrefix, gameCycle,
+					gameCycle - active.matchedOnGameCycle);
 		}
 		if (resolved == null)
 		{
 			return effectiveFallback;
 		}
 
-		return new Color(
-			(resolved.getRGB() & 0x00FFFFFF)
-				| (effectiveFallback.getAlpha() << 24),
-			true);
+		return new Color((resolved.getRGB() & 0x00FFFFFF) | (effectiveFallback.getAlpha() << 24), true);
 	}
 
 	private ActiveEffect activeFor(Object actor, String overheadText, int gameCycle)
 	{
 		ActiveEffect active = activeEffect;
-		return active != null
-			&& actor == active.actor
-			&& withinAge(gameCycle, active.matchedOnGameCycle, MAX_ACTIVE_AGE_CYCLES)
-			&& active.message.equals(normalizeMessage(overheadText))
-			? active
-			: null;
+		return active != null && actor == active.actor
+				&& withinAge(gameCycle, active.matchedOnGameCycle, MAX_ACTIVE_AGE_CYCLES)
+				&& active.message.equals(normalizeMessage(overheadText)) ? active : null;
 	}
 
 	synchronized void remove(Object actor)
@@ -280,9 +223,7 @@ final class OverheadsLocalChatEffectTracker
 			{
 				colorSeen = true;
 				colorOverride = fixedColorForPrefix(prefix);
-				animatedColorPrefix = colorOverride == null
-					? supportedAnimatedColorPrefix(prefix)
-					: null;
+				animatedColorPrefix = colorOverride == null ? supportedAnimatedColorPrefix(prefix) : null;
 				if (effectWasFirst)
 				{
 					trailingColorPrefix = prefix;
@@ -301,20 +242,12 @@ final class OverheadsLocalChatEffectTracker
 
 			addOutgoingNormalized(correlationMessages, trailingColorPrefix + ':' + remaining);
 		}
-		return new ParsedInput(
-			effect,
-			colorOverride,
-			animatedColorPrefix,
-			remaining,
-			correlationMessages);
+		return new ParsedInput(effect, colorOverride, animatedColorPrefix, remaining, correlationMessages);
 	}
 
 	private synchronized void prunePending(int gameCycle)
 	{
-		pendingEffects.removeIf(pending -> !withinAge(
-			gameCycle,
-			pending.recordedOnGameCycle,
-			MAX_PENDING_AGE_CYCLES));
+		pendingEffects.removeIf(pending -> !withinAge(gameCycle, pending.recordedOnGameCycle, MAX_PENDING_AGE_CYCLES));
 	}
 
 	private void rememberOverhead(Object actor, String overheadText, int gameCycle)
@@ -330,18 +263,13 @@ final class OverheadsLocalChatEffectTracker
 			observedOverheads.remove(actor);
 			return;
 		}
-		observedOverheads.put(actor, new ObservedOverhead(
-			overheadText,
-			normalizedText,
-			gameCycle));
+		observedOverheads.put(actor, new ObservedOverhead(overheadText, normalizedText, gameCycle));
 	}
 
 	private void pruneObserved(int gameCycle)
 	{
-		observedOverheads.entrySet().removeIf(entry -> !withinAge(
-			gameCycle,
-			entry.getValue().observedOnGameCycle,
-			MAX_OBSERVED_AGE_CYCLES));
+		observedOverheads.entrySet().removeIf(
+				entry -> !withinAge(gameCycle, entry.getValue().observedOnGameCycle, MAX_OBSERVED_AGE_CYCLES));
 	}
 
 	private static boolean withinAge(int currentCycle, int earlierCycle, int maximumAge)
@@ -441,12 +369,8 @@ final class OverheadsLocalChatEffectTracker
 		}
 
 		String normalized = prefix.toLowerCase(Locale.ROOT);
-		return normalized.startsWith("flash")
-			|| normalized.startsWith("glow")
-			|| normalized.equals("rainbow")
-			|| normalized.startsWith(PATTERN_PREFIX)
-			? normalized
-			: null;
+		return normalized.startsWith("flash") || normalized.startsWith("glow") || normalized.equals("rainbow")
+				|| normalized.startsWith(PATTERN_PREFIX) ? normalized : null;
 	}
 
 	static Color animatedColorForPrefix(String prefix, int gameCycle, int ageCycles)
@@ -485,9 +409,7 @@ final class OverheadsLocalChatEffectTracker
 				{
 					return rgb(0xFF00FF - (age - 50) * 0x050000);
 				}
-				return rgb(0x0000FF
-					+ (age - 100) * 0x050000
-					- (age - 100) * 0x000005);
+				return rgb(0x0000FF + (age - 100) * 0x050000 - (age - 100) * 0x000005);
 			case "glow3":
 				if (age < 50)
 				{
@@ -573,10 +495,8 @@ final class OverheadsLocalChatEffectTracker
 		{
 			return "";
 		}
-		return Text.unescapeJagex(Text.removeFormattingTags(message))
-			.replace('\u00A0', ' ')
-			.trim()
-			.toLowerCase(Locale.ROOT);
+		return Text.unescapeJagex(Text.removeFormattingTags(message)).replace('\u00A0', ' ').trim()
+				.toLowerCase(Locale.ROOT);
 	}
 
 	private static void addOutgoingNormalized(List<String> messages, String message)
@@ -596,12 +516,8 @@ final class OverheadsLocalChatEffectTracker
 		private final String message;
 		private final List<String> correlationMessages;
 
-		private ParsedInput(
-			OverheadsOverheadChatEffect effect,
-			Color colorOverride,
-			String animatedColorPrefix,
-			String message,
-			List<String> correlationMessages)
+		private ParsedInput(OverheadsOverheadChatEffect effect, Color colorOverride, String animatedColorPrefix,
+				String message, List<String> correlationMessages)
 		{
 			this.effect = effect;
 			this.colorOverride = colorOverride;
@@ -666,10 +582,7 @@ final class OverheadsLocalChatEffectTracker
 		private final int[] patternColors;
 		private final int alpha;
 
-		private PerGlyphColor(
-			Color fallback,
-			boolean rainbow,
-			int[] patternColors)
+		private PerGlyphColor(Color fallback, boolean rainbow, int[] patternColors)
 		{
 			super(fallback.getRGB(), true);
 			this.rainbow = rainbow;
@@ -729,13 +642,10 @@ final class OverheadsLocalChatEffectTracker
 			}
 			else
 			{
-				int patternIndex = (int) ((long) safeGlyphIndex
-					* patternColors.length / glyphCount);
+				int patternIndex = (int) ((long) safeGlyphIndex * patternColors.length / glyphCount);
 				rgb = patternColors[Math.min(patternColors.length - 1, patternIndex)];
 			}
-			return new Color(
-				(rgb & 0x00FFFFFF) | (alpha << 24),
-				true);
+			return new Color((rgb & 0x00FFFFFF) | (alpha << 24), true);
 		}
 
 		boolean isRainbow()
@@ -757,12 +667,8 @@ final class OverheadsLocalChatEffectTracker
 		private final List<String> correlationMessages;
 		private final int recordedOnGameCycle;
 
-		private PendingEffect(
-			OverheadsOverheadChatEffect effect,
-			Color colorOverride,
-			String animatedColorPrefix,
-			List<String> correlationMessages,
-			int recordedOnGameCycle)
+		private PendingEffect(OverheadsOverheadChatEffect effect, Color colorOverride, String animatedColorPrefix,
+				List<String> correlationMessages, int recordedOnGameCycle)
 		{
 			this.effect = effect;
 			this.colorOverride = colorOverride;
@@ -778,10 +684,7 @@ final class OverheadsLocalChatEffectTracker
 		private final String normalizedText;
 		private final int observedOnGameCycle;
 
-		private ObservedOverhead(
-			String text,
-			String normalizedText,
-			int observedOnGameCycle)
+		private ObservedOverhead(String text, String normalizedText, int observedOnGameCycle)
 		{
 			this.text = text;
 			this.normalizedText = normalizedText;
@@ -798,13 +701,8 @@ final class OverheadsLocalChatEffectTracker
 		private final String animatedColorPrefix;
 		private final int matchedOnGameCycle;
 
-		private ActiveEffect(
-			Object actor,
-			String message,
-			OverheadsOverheadChatEffect effect,
-			Color colorOverride,
-			String animatedColorPrefix,
-			int matchedOnGameCycle)
+		private ActiveEffect(Object actor, String message, OverheadsOverheadChatEffect effect, Color colorOverride,
+				String animatedColorPrefix, int matchedOnGameCycle)
 		{
 			this.actor = actor;
 			this.message = message;

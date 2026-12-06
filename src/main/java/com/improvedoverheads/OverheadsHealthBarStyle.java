@@ -2,8 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsHealthBarStyle
 {
-	NATIVE("OSRS"),
-	SOLID("Modern");
+	NATIVE("OSRS"), SOLID("Modern");
 
 	private final String displayName;
 

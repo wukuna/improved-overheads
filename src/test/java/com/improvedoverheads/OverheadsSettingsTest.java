@@ -45,12 +45,10 @@ public class OverheadsSettingsTest
 		assertEquals(64, config.maxRadius);
 	}
 
-
 	private static final class MutableConfig implements OverheadsConfig
 	{
 		private boolean onlyMine;
 		private int maxRadius;
-
 
 		@Override
 		public boolean onlyDisplayMine()

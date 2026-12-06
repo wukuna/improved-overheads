@@ -36,20 +36,11 @@ final class OverheadsOverheadChatRenderer
 		}
 
 		FontType fontType = config.overheadChatFont();
-		return new Style(
-			config.overheadChatEnabled(),
-			config.showNpcOverheadChat(),
-			fontFrom(fontType),
-			config.overheadChatColor(),
-			config.overheadChatRelationshipColors(),
-			config.overheadChatFriendColor(),
-			config.overheadChatClanColor(),
-			config.overheadChatGroupIronColor(),
-			config.overheadChatShadow(),
-			config.overheadChatShadowColor(),
-			config.overheadChatEffect(),
-			config.overheadChatXOffset(),
-			config.overheadChatYOffset());
+		return new Style(config.overheadChatEnabled(), config.showNpcOverheadChat(), fontFrom(fontType),
+				config.overheadChatColor(), config.overheadChatRelationshipColors(), config.overheadChatFriendColor(),
+				config.overheadChatClanColor(), config.overheadChatGroupIronColor(), config.overheadChatShadow(),
+				config.overheadChatShadowColor(), config.overheadChatEffect(), config.overheadChatXOffset(),
+				config.overheadChatYOffset());
 	}
 
 	private static Font fontFrom(FontType fontType)
@@ -64,16 +55,12 @@ final class OverheadsOverheadChatRenderer
 		{
 			family = FontManager.getRunescapeBoldFont().getFamily();
 		}
-		int fontStyle = (fontType.isBold() ? Font.BOLD : Font.PLAIN)
-			| (fontType.isItalic() ? Font.ITALIC : Font.PLAIN);
+		int fontStyle = (fontType.isBold() ? Font.BOLD : Font.PLAIN) | (fontType.isItalic() ? Font.ITALIC : Font.PLAIN);
 		return FontManager.getFallbackFont(family, fontStyle, Math.max(1, fontType.getSize()));
 	}
 
-	static boolean hasRenderableMessage(
-		Actor actor,
-		OverheadsLocalChatEffectTracker.MessageState messageState,
-		Style style,
-		Color textColor)
+	static boolean hasRenderableMessage(Actor actor, OverheadsLocalChatEffectTracker.MessageState messageState,
+			Style style, Color textColor)
 	{
 		if (messageState == null || style == null || !style.shouldRender(actor instanceof NPC))
 		{
@@ -81,50 +68,30 @@ final class OverheadsOverheadChatRenderer
 		}
 
 		String overheadText = messageState.getText();
-		if (messageState.getOverheadCycle() <= 0
-			|| overheadText == null
-			|| displayText(overheadText).isEmpty())
+		if (messageState.getOverheadCycle() <= 0 || overheadText == null || displayText(overheadText).isEmpty())
 		{
 			return false;
 		}
 
 		Color effectiveColor = textColor == null ? style.color : textColor;
-		return effectiveColor.getAlpha() > 0
-			|| style.shadow && style.shadowColor.getAlpha() > 0;
+		return effectiveColor.getAlpha() > 0 || style.shadow && style.shadowColor.getAlpha() > 0;
 	}
 
-	void render(
-		Graphics2D graphics,
-		Actor actor,
-		Point actorTop,
-		OverheadsLocalChatEffectTracker.MessageState messageState,
-		Style style,
-		Color textColor,
-		OverheadsOverheadChatEffect effect,
-		int gameCycle,
-		int occupiedTopY,
-		int occupiedBottomY,
-		List<Rectangle> occupiedChatBounds)
+	void render(Graphics2D graphics, Actor actor, Point actorTop,
+			OverheadsLocalChatEffectTracker.MessageState messageState, Style style, Color textColor,
+			OverheadsOverheadChatEffect effect, int gameCycle, int occupiedTopY, int occupiedBottomY,
+			List<Rectangle> occupiedChatBounds)
 	{
-		render(graphics, actor, actorTop, messageState, style, textColor, effect, gameCycle,
-			occupiedTopY, occupiedBottomY, occupiedChatBounds, null, OverheadsPosition.ABOVE);
+		render(graphics, actor, actorTop, messageState, style, textColor, effect, gameCycle, occupiedTopY,
+				occupiedBottomY, occupiedChatBounds, null, OverheadsPosition.ABOVE);
 	}
 
-	void render(
-		Graphics2D graphics,
-		Actor actor,
-		Point actorTop,
-		OverheadsLocalChatEffectTracker.MessageState messageState,
-		Style style,
-		Color textColor,
-		OverheadsOverheadChatEffect effect,
-		int gameCycle,
-		int occupiedTopY,
-		int occupiedBottomY,
-		List<Rectangle> occupiedChatBounds, OverheadsCollisionLayout layout, OverheadsPosition side)
+	void render(Graphics2D graphics, Actor actor, Point actorTop,
+			OverheadsLocalChatEffectTracker.MessageState messageState, Style style, Color textColor,
+			OverheadsOverheadChatEffect effect, int gameCycle, int occupiedTopY, int occupiedBottomY,
+			List<Rectangle> occupiedChatBounds, OverheadsCollisionLayout layout, OverheadsPosition side)
 	{
-		if (actorTop == null
-			|| !hasRenderableMessage(actor, messageState, style, textColor))
+		if (actorTop == null || !hasRenderableMessage(actor, messageState, style, textColor))
 		{
 			return;
 		}
@@ -135,9 +102,7 @@ final class OverheadsOverheadChatRenderer
 		String text = displayText(overheadText);
 		Color effectiveColor = textColor == null ? style.color : textColor;
 
-		OverheadsOverheadChatEffect effectiveEffect = effect == null
-			? OverheadsOverheadChatEffect.STATIC
-			: effect;
+		OverheadsOverheadChatEffect effectiveEffect = effect == null ? OverheadsOverheadChatEffect.STATIC : effect;
 		Font oldFont = graphics.getFont();
 		Color oldColor = graphics.getColor();
 		try
@@ -146,65 +111,35 @@ final class OverheadsOverheadChatRenderer
 			FontMetrics fontMetrics = graphics.getFontMetrics();
 			int textWidth = fontMetrics.stringWidth(text);
 			int x = chatLeft(actorTop.getX(), textWidth, style.xOffset);
-			GlyphVector animatedGlyphs = createAnimatedGlyphs(
-				graphics,
-				text,
-				effectiveEffect,
-				gameCycle,
-				overheadCycle,
-				chatLifetimeCycles);
-			int y = chatBaseline(
-				actorTop.getY(),
-				style.yOffset);
+			GlyphVector animatedGlyphs = createAnimatedGlyphs(graphics, text, effectiveEffect, gameCycle, overheadCycle,
+					chatLifetimeCycles);
+			int y = chatBaseline(actorTop.getY(), style.yOffset);
 			if (layout == null)
 			{
-			y = collisionFreeBaseline(
-				x,
-				y,
-				textWidth,
-				fontMetrics.getAscent(),
-				fontMetrics.getDescent(),
-				effectiveEffect,
-				occupiedTopY,
-				occupiedBottomY,
-				occupiedChatBounds);
-			if (occupiedChatBounds != null)
-			{
-				addOccupiedBounds(occupiedChatBounds, effectBounds(
-					x,
-					y,
-					textWidth,
-					fontMetrics.getAscent(),
-					fontMetrics.getDescent(),
-					effectiveEffect));
-			}
+				y = collisionFreeBaseline(x, y, textWidth, fontMetrics.getAscent(), fontMetrics.getDescent(),
+						effectiveEffect, occupiedTopY, occupiedBottomY, occupiedChatBounds);
+				if (occupiedChatBounds != null)
+				{
+					addOccupiedBounds(occupiedChatBounds, effectBounds(x, y, textWidth, fontMetrics.getAscent(),
+							fontMetrics.getDescent(), effectiveEffect));
+				}
 			}
 
 			int baseline = y;
-			Rectangle painted = effectBounds(x, y, textWidth, fontMetrics.getAscent(), fontMetrics.getDescent(), effectiveEffect);
+			Rectangle painted = effectBounds(x, y, textWidth, fontMetrics.getAscent(), fontMetrics.getDescent(),
+					effectiveEffect);
 			if (effectiveEffect != OverheadsOverheadChatEffect.SCROLL)
 			{
 				Rectangle ink = style.font.createGlyphVector(graphics.getFontRenderContext(), text)
-					.getPixelBounds(graphics.getFontRenderContext(), x, y);
+						.getPixelBounds(graphics.getFontRenderContext(), x, y);
 				ink.grow(effectiveEffect == OverheadsOverheadChatEffect.WAVE_2 ? WAVE_AMPLITUDE + 1 : 1,
-					effectVerticalPadding(effectiveEffect) + 1);
+						effectVerticalPadding(effectiveEffect) + 1);
 				painted = painted.union(ink);
 			}
 			OverheadsCollisionLayout.draw(layout, graphics, "chat", side, painted, target ->
 			{
-			drawStyledEffect(
-				target,
-				text,
-				x,
-				baseline,
-				textWidth,
-				fontMetrics,
-				effectiveEffect,
-				animatedGlyphs,
-				overheadCycle,
-				chatLifetimeCycles,
-				style,
-				effectiveColor);
+				drawStyledEffect(target, text, x, baseline, textWidth, fontMetrics, effectiveEffect, animatedGlyphs,
+						overheadCycle, chatLifetimeCycles, style, effectiveColor);
 			});
 		}
 		finally
@@ -219,15 +154,9 @@ final class OverheadsOverheadChatRenderer
 		return anchorX - Math.max(0, textWidth) / 2 + xOffset;
 	}
 
-	static int chatLaneTop(
-		int actorTopY,
-		int ascent,
-		OverheadsOverheadChatEffect effect)
+	static int chatLaneTop(int actorTopY, int ascent, OverheadsOverheadChatEffect effect)
 	{
-		return actorTopY
-			+ COMPONENT_GAP
-			- Math.max(0, ascent)
-			- effectVerticalPadding(effect);
+		return actorTopY + COMPONENT_GAP - Math.max(0, ascent) - effectVerticalPadding(effect);
 	}
 
 	static int chatBaseline(int actorTopY, int yOffset)
@@ -237,9 +166,7 @@ final class OverheadsOverheadChatRenderer
 
 	static int chatLifetimeCycles(Actor actor)
 	{
-		return actor instanceof Player
-			? PLAYER_CHAT_LIFETIME_CYCLES
-			: NPC_CHAT_LIFETIME_CYCLES;
+		return actor instanceof Player ? PLAYER_CHAT_LIFETIME_CYCLES : NPC_CHAT_LIFETIME_CYCLES;
 	}
 
 	static String displayText(String overheadText)
@@ -252,11 +179,7 @@ final class OverheadsOverheadChatRenderer
 		return Text.unescapeJagex(Text.removeFormattingTags(overheadText));
 	}
 
-	static Color relationshipColor(
-		Style style,
-		boolean groupIronMember,
-		boolean friend,
-		boolean clanMember)
+	static Color relationshipColor(Style style, boolean groupIronMember, boolean friend, boolean clanMember)
 	{
 		Style effectiveStyle = style == null ? Style.defaults() : style;
 		if (!effectiveStyle.relationshipColors)
@@ -278,113 +201,44 @@ final class OverheadsOverheadChatRenderer
 		return effectiveStyle.color;
 	}
 
-	static void drawStyledEffect(
-		Graphics2D graphics,
-		String text,
-		int x,
-		int baseline,
-		int textWidth,
-		FontMetrics fontMetrics,
-		OverheadsOverheadChatEffect effect,
-		GlyphVector animatedGlyphs,
-		int overheadCycle,
-		int chatLifetimeCycles,
-		Style style,
-		Color textColor)
+	static void drawStyledEffect(Graphics2D graphics, String text, int x, int baseline, int textWidth,
+			FontMetrics fontMetrics, OverheadsOverheadChatEffect effect, GlyphVector animatedGlyphs, int overheadCycle,
+			int chatLifetimeCycles, Style style, Color textColor)
 	{
 		Color effectiveTextColor = textColor == null ? Color.YELLOW : textColor;
 		Style effectiveStyle = style == null ? Style.defaults() : style;
-		OverheadsOverheadChatEffect effectiveEffect = effect == null
-			? OverheadsOverheadChatEffect.STATIC
-			: effect;
+		OverheadsOverheadChatEffect effectiveEffect = effect == null ? OverheadsOverheadChatEffect.STATIC : effect;
 		if (effectiveStyle.shadow && effectiveStyle.shadowColor.getAlpha() > 0)
 		{
-			drawEffect(
-				graphics,
-				text,
-				x,
-				baseline,
-				textWidth,
-				fontMetrics,
-				effectiveEffect,
-				animatedGlyphs,
-				overheadCycle,
-				chatLifetimeCycles,
-				effectiveStyle.shadowColor,
-				1,
-				1);
+			drawEffect(graphics, text, x, baseline, textWidth, fontMetrics, effectiveEffect, animatedGlyphs,
+					overheadCycle, chatLifetimeCycles, effectiveStyle.shadowColor, 1, 1);
 		}
 
 		if (effectiveTextColor.getAlpha() > 0)
 		{
-			drawEffect(
-				graphics,
-				text,
-				x,
-				baseline,
-				textWidth,
-				fontMetrics,
-				effectiveEffect,
-				animatedGlyphs,
-				overheadCycle,
-				chatLifetimeCycles,
-				effectiveTextColor,
-				0,
-				0);
+			drawEffect(graphics, text, x, baseline, textWidth, fontMetrics, effectiveEffect, animatedGlyphs,
+					overheadCycle, chatLifetimeCycles, effectiveTextColor, 0, 0);
 		}
 	}
 
-	static int collisionFreeBaseline(
-		int x,
-		int preferredY,
-		int width,
-		int ascent,
-		int descent,
-		List<Rectangle> occupiedBounds)
+	static int collisionFreeBaseline(int x, int preferredY, int width, int ascent, int descent,
+			List<Rectangle> occupiedBounds)
 	{
-		return collisionFreeBaseline(
-			x,
-			preferredY,
-			width,
-			ascent,
-			descent,
-			OverheadsOverheadChatEffect.STATIC,
-			occupiedBounds);
+		return collisionFreeBaseline(x, preferredY, width, ascent, descent, OverheadsOverheadChatEffect.STATIC,
+				occupiedBounds);
 	}
 
-	static int collisionFreeBaseline(
-		int x,
-		int preferredY,
-		int width,
-		int ascent,
-		int descent,
-		OverheadsOverheadChatEffect effect,
-		int occupiedTopY,
-		int occupiedBottomY,
-		List<Rectangle> occupiedBounds)
+	static int collisionFreeBaseline(int x, int preferredY, int width, int ascent, int descent,
+			OverheadsOverheadChatEffect effect, int occupiedTopY, int occupiedBottomY, List<Rectangle> occupiedBounds)
 	{
-		int baseline = collisionFreeBaseline(
-			x,
-			preferredY,
-			width,
-			ascent,
-			descent,
-			effect,
-			occupiedBounds);
-		if (baseline == preferredY
-			|| occupiedTopY == OverheadsHealthBarRenderer.NO_OCCUPIED_TOP
-			|| occupiedBottomY <= occupiedTopY)
+		int baseline = collisionFreeBaseline(x, preferredY, width, ascent, descent, effect, occupiedBounds);
+		if (baseline == preferredY || occupiedTopY == OverheadsHealthBarRenderer.NO_OCCUPIED_TOP
+				|| occupiedBottomY <= occupiedTopY)
 		{
 			return baseline;
 		}
 
-		Rectangle shiftedBounds = effectBounds(
-			x,
-			baseline,
-			width,
-			ascent,
-			descent,
-			effect);
+		Rectangle shiftedBounds = effectBounds(x, baseline, width, ascent, descent, effect);
 		int shiftedBottom = shiftedBounds.y + shiftedBounds.height;
 		if (shiftedBounds.y >= occupiedBottomY || shiftedBottom <= occupiedTopY)
 		{
@@ -393,24 +247,11 @@ final class OverheadsOverheadChatRenderer
 
 		int bottomOffset = shiftedBottom - baseline;
 		int aboveOwnUi = occupiedTopY - COMPONENT_GAP - bottomOffset;
-		return collisionFreeBaseline(
-			x,
-			aboveOwnUi,
-			width,
-			ascent,
-			descent,
-			effect,
-			occupiedBounds);
+		return collisionFreeBaseline(x, aboveOwnUi, width, ascent, descent, effect, occupiedBounds);
 	}
 
-	static int collisionFreeBaseline(
-		int x,
-		int preferredY,
-		int width,
-		int ascent,
-		int descent,
-		OverheadsOverheadChatEffect effect,
-		List<Rectangle> occupiedBounds)
+	static int collisionFreeBaseline(int x, int preferredY, int width, int ascent, int descent,
+			OverheadsOverheadChatEffect effect, List<Rectangle> occupiedBounds)
 	{
 		if (occupiedBounds == null || occupiedBounds.isEmpty())
 		{
@@ -480,81 +321,49 @@ final class OverheadsOverheadChatRenderer
 		}
 
 		List<Rectangle> sorted = new ArrayList<>(occupiedBounds);
-		sorted.sort(Comparator.nullsLast(
-			Comparator.comparingInt((Rectangle bounds) -> bounds.y).reversed()));
+		sorted.sort(Comparator.nullsLast(Comparator.comparingInt((Rectangle bounds) -> bounds.y).reversed()));
 		return sorted;
 	}
 
-	static Rectangle effectBounds(
-		int x,
-		int baseline,
-		int width,
-		int ascent,
-		int descent,
-		OverheadsOverheadChatEffect effect)
+	static Rectangle effectBounds(int x, int baseline, int width, int ascent, int descent,
+			OverheadsOverheadChatEffect effect)
 	{
-		OverheadsOverheadChatEffect effectiveEffect = effect == null
-			? OverheadsOverheadChatEffect.STATIC
-			: effect;
+		OverheadsOverheadChatEffect effectiveEffect = effect == null ? OverheadsOverheadChatEffect.STATIC : effect;
 		int safeWidth = Math.max(0, width);
 		int safeAscent = Math.max(0, ascent);
 		int safeDescent = Math.max(0, descent);
 		if (effectiveEffect == OverheadsOverheadChatEffect.SCROLL)
 		{
 			int centerX = x + safeWidth / 2;
-			return new Rectangle(
-				centerX - SCROLL_WINDOW_WIDTH / 2,
-				baseline - safeAscent,
-				SCROLL_WINDOW_WIDTH + 1,
-				Math.max(1, safeAscent + safeDescent + 1));
+			return new Rectangle(centerX - SCROLL_WINDOW_WIDTH / 2, baseline - safeAscent, SCROLL_WINDOW_WIDTH + 1,
+					Math.max(1, safeAscent + safeDescent + 1));
 		}
 
-		int horizontalPadding = effectiveEffect == OverheadsOverheadChatEffect.WAVE_2
-			? WAVE_AMPLITUDE
-			: 0;
+		int horizontalPadding = effectiveEffect == OverheadsOverheadChatEffect.WAVE_2 ? WAVE_AMPLITUDE : 0;
 		int verticalPadding = effectVerticalPadding(effectiveEffect);
 
-		return new Rectangle(
-			x - horizontalPadding,
-			baseline - safeAscent - verticalPadding,
-			Math.max(1, safeWidth + horizontalPadding * 2 + 1),
-			Math.max(1, safeAscent + safeDescent + verticalPadding * 2 + 1));
+		return new Rectangle(x - horizontalPadding, baseline - safeAscent - verticalPadding,
+				Math.max(1, safeWidth + horizontalPadding * 2 + 1),
+				Math.max(1, safeAscent + safeDescent + verticalPadding * 2 + 1));
 	}
 
-	static int effectXOffset(
-		OverheadsOverheadChatEffect effect,
-		int characterIndex,
-		int gameCycle)
+	static int effectXOffset(OverheadsOverheadChatEffect effect, int characterIndex, int gameCycle)
 	{
 		if (effect != OverheadsOverheadChatEffect.WAVE_2)
 		{
 			return 0;
 		}
 
-		return (int) Math.round(Math.sin(
-			characterIndex / 5.0 + gameCycle / 5.0) * WAVE_AMPLITUDE);
+		return (int) Math.round(Math.sin(characterIndex / 5.0 + gameCycle / 5.0) * WAVE_AMPLITUDE);
 	}
 
-	static int effectYOffset(
-		OverheadsOverheadChatEffect effect,
-		int characterIndex,
-		int gameCycle,
-		int overheadCycle)
+	static int effectYOffset(OverheadsOverheadChatEffect effect, int characterIndex, int gameCycle, int overheadCycle)
 	{
-		return effectYOffset(
-			effect,
-			characterIndex,
-			gameCycle,
-			overheadCycle,
-			NPC_CHAT_LIFETIME_CYCLES);
+		return effectYOffset(effect, characterIndex, gameCycle, overheadCycle, NPC_CHAT_LIFETIME_CYCLES);
 	}
 
-	static int effectYOffset(
-		OverheadsOverheadChatEffect effect,
-		int characterIndex,
-		int gameCycle,
-		int overheadCycle,
-		int chatLifetimeCycles)
+	static int effectYOffset(OverheadsOverheadChatEffect effect, int characterIndex, int gameCycle, int overheadCycle,
+			int chatLifetimeCycles)
 	{
 		double phaseCycle = gameCycle;
 		if (effect == null)
@@ -565,15 +374,12 @@ final class OverheadsOverheadChatRenderer
 		switch (effect)
 		{
 			case WAVE:
-				return (int) Math.round(Math.sin(
-					characterIndex / 2.0 + phaseCycle / 5.0) * WAVE_AMPLITUDE);
+				return (int) Math.round(Math.sin(characterIndex / 2.0 + phaseCycle / 5.0) * WAVE_AMPLITUDE);
 			case WAVE_2:
-				return (int) Math.round(Math.sin(
-					characterIndex / 3.0 + phaseCycle / 5.0) * WAVE_AMPLITUDE);
+				return (int) Math.round(Math.sin(characterIndex / 3.0 + phaseCycle / 5.0) * WAVE_AMPLITUDE);
 			case SHAKE:
-				return (int) Math.round(Math.sin(
-					characterIndex / 1.5 + phaseCycle)
-					* shakeAmplitude(overheadCycle, chatLifetimeCycles));
+				return (int) Math.round(Math.sin(characterIndex / 1.5 + phaseCycle)
+						* shakeAmplitude(overheadCycle, chatLifetimeCycles));
 			default:
 				return 0;
 		}
@@ -586,25 +392,15 @@ final class OverheadsOverheadChatRenderer
 
 	static int shakeAmplitude(int overheadCycle, int chatLifetimeCycles)
 	{
-		return Math.max(
-			0,
-			SHAKE_AMPLITUDE - effectAge(overheadCycle, chatLifetimeCycles) / 8);
+		return Math.max(0, SHAKE_AMPLITUDE - effectAge(overheadCycle, chatLifetimeCycles) / 8);
 	}
 
 	static int scrollTextX(int textX, int textWidth, int overheadCycle)
 	{
-		return scrollTextX(
-			textX,
-			textWidth,
-			overheadCycle,
-			NPC_CHAT_LIFETIME_CYCLES);
+		return scrollTextX(textX, textWidth, overheadCycle, NPC_CHAT_LIFETIME_CYCLES);
 	}
 
-	static int scrollTextX(
-		int textX,
-		int textWidth,
-		int overheadCycle,
-		int chatLifetimeCycles)
+	static int scrollTextX(int textX, int textWidth, int overheadCycle, int chatLifetimeCycles)
 	{
 		int safeWidth = Math.max(0, textWidth);
 		int centerX = textX + safeWidth / 2;
@@ -640,43 +436,19 @@ final class OverheadsOverheadChatRenderer
 		return Math.max(0, Math.min(safeLifetime, safeLifetime - overheadCycle));
 	}
 
-	private static void drawEffect(
-		Graphics2D graphics,
-		String text,
-		int x,
-		int baseline,
-		int textWidth,
-		FontMetrics fontMetrics,
-		OverheadsOverheadChatEffect effect,
-		GlyphVector animatedGlyphs,
-		int overheadCycle,
-		int chatLifetimeCycles,
-		Color color,
-		int drawOffsetX,
-		int drawOffsetY)
+	private static void drawEffect(Graphics2D graphics, String text, int x, int baseline, int textWidth,
+			FontMetrics fontMetrics, OverheadsOverheadChatEffect effect, GlyphVector animatedGlyphs, int overheadCycle,
+			int chatLifetimeCycles, Color color, int drawOffsetX, int drawOffsetY)
 	{
 		Graphics2D effectGraphics = (Graphics2D) graphics.create();
 		try
 		{
-			OverheadsOverheadChatEffect effectiveEffect = effect == null
-				? OverheadsOverheadChatEffect.STATIC
-				: effect;
+			OverheadsOverheadChatEffect effectiveEffect = effect == null ? OverheadsOverheadChatEffect.STATIC : effect;
 			if (color instanceof OverheadsLocalChatEffectTracker.PerGlyphColor)
 			{
-				drawPerGlyphEffect(
-					effectGraphics,
-					text,
-					x,
-					baseline,
-					textWidth,
-					fontMetrics,
-					effectiveEffect,
-					animatedGlyphs,
-					overheadCycle,
-					chatLifetimeCycles,
-					(OverheadsLocalChatEffectTracker.PerGlyphColor) color,
-					drawOffsetX,
-					drawOffsetY);
+				drawPerGlyphEffect(effectGraphics, text, x, baseline, textWidth, fontMetrics, effectiveEffect,
+						animatedGlyphs, overheadCycle, chatLifetimeCycles,
+						(OverheadsLocalChatEffectTracker.PerGlyphColor) color, drawOffsetX, drawOffsetY);
 				return;
 			}
 
@@ -688,40 +460,23 @@ final class OverheadsOverheadChatRenderer
 				case SHAKE:
 					if (animatedGlyphs != null)
 					{
-						effectGraphics.drawGlyphVector(
-							animatedGlyphs,
-							x + drawOffsetX,
-							baseline + drawOffsetY);
+						effectGraphics.drawGlyphVector(animatedGlyphs, x + drawOffsetX, baseline + drawOffsetY);
 					}
 					break;
 				case SCROLL:
 					int scrollCenterX = x + textWidth / 2;
-					effectGraphics.clip(new Rectangle(
-						scrollCenterX - SCROLL_WINDOW_WIDTH / 2,
-						baseline - fontMetrics.getAscent(),
-						SCROLL_WINDOW_WIDTH,
-						Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
-					effectGraphics.drawString(
-						text,
-						scrollTextX(
-							x,
-							textWidth,
-							overheadCycle,
-							chatLifetimeCycles) + drawOffsetX,
-						baseline + drawOffsetY);
+					effectGraphics.clip(new Rectangle(scrollCenterX - SCROLL_WINDOW_WIDTH / 2,
+							baseline - fontMetrics.getAscent(), SCROLL_WINDOW_WIDTH,
+							Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
+					effectGraphics.drawString(text,
+							scrollTextX(x, textWidth, overheadCycle, chatLifetimeCycles) + drawOffsetX,
+							baseline + drawOffsetY);
 					break;
 				case SLIDE:
-					effectGraphics.clip(new Rectangle(
-						x,
-						baseline - fontMetrics.getAscent(),
-						Math.max(1, textWidth + 1),
-						Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
-					effectGraphics.drawString(
-						text,
-						x + drawOffsetX,
-						baseline
-							+ slideYOffset(overheadCycle, chatLifetimeCycles)
-							+ drawOffsetY);
+					effectGraphics.clip(new Rectangle(x, baseline - fontMetrics.getAscent(), Math.max(1, textWidth + 1),
+							Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
+					effectGraphics.drawString(text, x + drawOffsetX,
+							baseline + slideYOffset(overheadCycle, chatLifetimeCycles) + drawOffsetY);
 					break;
 				case STATIC:
 				default:
@@ -734,47 +489,25 @@ final class OverheadsOverheadChatRenderer
 		}
 	}
 
-	private static void drawPerGlyphEffect(
-		Graphics2D graphics,
-		String text,
-		int x,
-		int baseline,
-		int textWidth,
-		FontMetrics fontMetrics,
-		OverheadsOverheadChatEffect effect,
-		GlyphVector animatedGlyphs,
-		int overheadCycle,
-		int chatLifetimeCycles,
-		OverheadsLocalChatEffectTracker.PerGlyphColor colors,
-		int drawOffsetX,
-		int drawOffsetY)
+	private static void drawPerGlyphEffect(Graphics2D graphics, String text, int x, int baseline, int textWidth,
+			FontMetrics fontMetrics, OverheadsOverheadChatEffect effect, GlyphVector animatedGlyphs, int overheadCycle,
+			int chatLifetimeCycles, OverheadsLocalChatEffectTracker.PerGlyphColor colors, int drawOffsetX,
+			int drawOffsetY)
 	{
-		GlyphVector glyphs = animatedGlyphs == null
-			? createGlyphs(graphics, text)
-			: animatedGlyphs;
+		GlyphVector glyphs = animatedGlyphs == null ? createGlyphs(graphics, text) : animatedGlyphs;
 		int drawX = x + drawOffsetX;
 		int drawY = baseline + drawOffsetY;
 		if (effect == OverheadsOverheadChatEffect.SCROLL)
 		{
 			int scrollCenterX = x + textWidth / 2;
-			graphics.clip(new Rectangle(
-				scrollCenterX - SCROLL_WINDOW_WIDTH / 2,
-				baseline - fontMetrics.getAscent(),
-				SCROLL_WINDOW_WIDTH,
-				Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
-			drawX = scrollTextX(
-				x,
-				textWidth,
-				overheadCycle,
-				chatLifetimeCycles) + drawOffsetX;
+			graphics.clip(new Rectangle(scrollCenterX - SCROLL_WINDOW_WIDTH / 2, baseline - fontMetrics.getAscent(),
+					SCROLL_WINDOW_WIDTH, Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
+			drawX = scrollTextX(x, textWidth, overheadCycle, chatLifetimeCycles) + drawOffsetX;
 		}
 		else if (effect == OverheadsOverheadChatEffect.SLIDE)
 		{
-			graphics.clip(new Rectangle(
-				x,
-				baseline - fontMetrics.getAscent(),
-				Math.max(1, textWidth + 1),
-				Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
+			graphics.clip(new Rectangle(x, baseline - fontMetrics.getAscent(), Math.max(1, textWidth + 1),
+					Math.max(1, fontMetrics.getAscent() + fontMetrics.getDescent() + 1)));
 			drawY += slideYOffset(overheadCycle, chatLifetimeCycles);
 		}
 
@@ -786,17 +519,11 @@ final class OverheadsOverheadChatRenderer
 		}
 	}
 
-	static GlyphVector createAnimatedGlyphs(
-		Graphics2D graphics,
-		String text,
-		OverheadsOverheadChatEffect effect,
-		int gameCycle,
-		int overheadCycle,
-		int chatLifetimeCycles)
+	static GlyphVector createAnimatedGlyphs(Graphics2D graphics, String text, OverheadsOverheadChatEffect effect,
+			int gameCycle, int overheadCycle, int chatLifetimeCycles)
 	{
-		if (effect != OverheadsOverheadChatEffect.WAVE
-			&& effect != OverheadsOverheadChatEffect.WAVE_2
-			&& effect != OverheadsOverheadChatEffect.SHAKE)
+		if (effect != OverheadsOverheadChatEffect.WAVE && effect != OverheadsOverheadChatEffect.WAVE_2
+				&& effect != OverheadsOverheadChatEffect.SHAKE)
 		{
 			return null;
 		}
@@ -807,15 +534,9 @@ final class OverheadsOverheadChatRenderer
 		Point2D.Float adjustedPosition = new Point2D.Float();
 		for (int glyphIndex = 0; glyphIndex < glyphCount; glyphIndex++)
 		{
-			adjustedPosition.setLocation(
-				positions[glyphIndex * 2] + effectXOffset(effect, glyphIndex, gameCycle),
-				positions[glyphIndex * 2 + 1]
-					+ effectYOffset(
-						effect,
-						glyphIndex,
-						gameCycle,
-						overheadCycle,
-						chatLifetimeCycles));
+			adjustedPosition.setLocation(positions[glyphIndex * 2] + effectXOffset(effect, glyphIndex, gameCycle),
+					positions[glyphIndex * 2 + 1]
+							+ effectYOffset(effect, glyphIndex, gameCycle, overheadCycle, chatLifetimeCycles));
 			glyphs.setGlyphPosition(glyphIndex, adjustedPosition);
 		}
 		return glyphs;
@@ -824,18 +545,13 @@ final class OverheadsOverheadChatRenderer
 	private static GlyphVector createGlyphs(Graphics2D graphics, String text)
 	{
 		char[] characters = text.toCharArray();
-		return graphics.getFont().layoutGlyphVector(
-			graphics.getFontRenderContext(),
-			characters,
-			0,
-			characters.length,
-			Font.LAYOUT_LEFT_TO_RIGHT);
+		return graphics.getFont().layoutGlyphVector(graphics.getFontRenderContext(), characters, 0, characters.length,
+				Font.LAYOUT_LEFT_TO_RIGHT);
 	}
 
 	private static int effectVerticalPadding(OverheadsOverheadChatEffect effect)
 	{
-		if (effect == OverheadsOverheadChatEffect.WAVE
-			|| effect == OverheadsOverheadChatEffect.WAVE_2)
+		if (effect == OverheadsOverheadChatEffect.WAVE || effect == OverheadsOverheadChatEffect.WAVE_2)
 		{
 			return WAVE_AMPLITUDE;
 		}
@@ -862,20 +578,9 @@ final class OverheadsOverheadChatRenderer
 		private final int xOffset;
 		private final int yOffset;
 
-		private Style(
-			boolean enabled,
-			boolean showNpcOverheadChat,
-			Font font,
-			Color color,
-			boolean relationshipColors,
-			Color friendColor,
-			Color clanColor,
-			Color groupIronColor,
-			boolean shadow,
-			Color shadowColor,
-			OverheadsOverheadChatEffect fallbackEffect,
-			int xOffset,
-			int yOffset)
+		private Style(boolean enabled, boolean showNpcOverheadChat, Font font, Color color, boolean relationshipColors,
+				Color friendColor, Color clanColor, Color groupIronColor, boolean shadow, Color shadowColor,
+				OverheadsOverheadChatEffect fallbackEffect, int xOffset, int yOffset)
 		{
 			this.enabled = enabled;
 			this.showNpcOverheadChat = showNpcOverheadChat;
@@ -887,29 +592,15 @@ final class OverheadsOverheadChatRenderer
 			this.groupIronColor = groupIronColor == null ? this.color : groupIronColor;
 			this.shadow = shadow;
 			this.shadowColor = shadowColor == null ? Color.BLACK : shadowColor;
-			this.fallbackEffect = fallbackEffect == null
-				? OverheadsOverheadChatEffect.STATIC
-				: fallbackEffect;
+			this.fallbackEffect = fallbackEffect == null ? OverheadsOverheadChatEffect.STATIC : fallbackEffect;
 			this.xOffset = xOffset;
 			this.yOffset = yOffset;
 		}
 
 		private static Style defaults()
 		{
-			return new Style(
-				true,
-				true,
-				FontManager.getRunescapeBoldFont(),
-				Color.YELLOW,
-				false,
-				Color.YELLOW,
-				Color.YELLOW,
-				Color.YELLOW,
-				true,
-				Color.BLACK,
-				OverheadsOverheadChatEffect.STATIC,
-				0,
-				0);
+			return new Style(true, true, FontManager.getRunescapeBoldFont(), Color.YELLOW, false, Color.YELLOW,
+					Color.YELLOW, Color.YELLOW, true, Color.BLACK, OverheadsOverheadChatEffect.STATIC, 0, 0);
 		}
 
 		boolean shouldRender(boolean npc)
@@ -929,9 +620,9 @@ final class OverheadsOverheadChatRenderer
 				return this;
 			}
 			return new Style(enabled, showNpcOverheadChat,
-				font.deriveFont((float) Math.max(6, Math.min(96, font.getSize2D() * scale))),
-				color, relationshipColors, friendColor, clanColor, groupIronColor,
-				shadow, shadowColor, fallbackEffect, xOffset, yOffset);
+					font.deriveFont((float) Math.max(6, Math.min(96, font.getSize2D() * scale))), color,
+					relationshipColors, friendColor, clanColor, groupIronColor, shadow, shadowColor, fallbackEffect,
+					xOffset, yOffset);
 		}
 
 		Color getColor()

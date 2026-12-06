@@ -24,8 +24,7 @@ public class OverheadsHitsplatTest
 		assertFalse(hitsplat.isOutsidePositionLimit(0));
 		assertFalse(hitsplat.isOutsidePositionLimit(1));
 
-		OverheadsHitsplat secondPosition =
-			new OverheadsHitsplat(0, 10, 1, 100, 100, 120, 160, 180, 1, true);
+		OverheadsHitsplat secondPosition = new OverheadsHitsplat(0, 10, 1, 100, 100, 120, 160, 180, 1, true);
 		assertTrue(secondPosition.isOutsidePositionLimit(1));
 	}
 }

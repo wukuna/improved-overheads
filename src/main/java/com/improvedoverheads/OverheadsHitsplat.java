@@ -13,17 +13,9 @@ final class OverheadsHitsplat
 	private final long sequence;
 	private final boolean mine;
 
-	OverheadsHitsplat(
-		int hitsplatType,
-		int amount,
-		int position,
-		int appearsOnGameCycle,
-		int reuseAgeStartsOnGameCycle,
-		int fullOpacityStartsOnGameCycle,
-		int fadeOutStartsOnGameCycle,
-		int expiresOnGameCycle,
-		long sequence,
-		boolean mine)
+	OverheadsHitsplat(int hitsplatType, int amount, int position, int appearsOnGameCycle, int reuseAgeStartsOnGameCycle,
+			int fullOpacityStartsOnGameCycle, int fadeOutStartsOnGameCycle, int expiresOnGameCycle, long sequence,
+			boolean mine)
 	{
 		this.hitsplatType = hitsplatType;
 		this.amount = amount;
@@ -102,10 +94,10 @@ final class OverheadsHitsplat
 		return 1.0f - progressBetween(gameCycle, fadeOutStartsOnGameCycle, expiresOnGameCycle);
 	}
 
-    float getProgress(int gameCycle)
-    {
-        return progressBetween(gameCycle, appearsOnGameCycle, expiresOnGameCycle);
-    }
+	float getProgress(int gameCycle)
+	{
+		return progressBetween(gameCycle, appearsOnGameCycle, expiresOnGameCycle);
+	}
 
 	private static float progressBetween(int gameCycle, int startsOnGameCycle, int endsOnGameCycle)
 	{

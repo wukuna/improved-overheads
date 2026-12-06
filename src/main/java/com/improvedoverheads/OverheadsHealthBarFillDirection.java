@@ -2,9 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsHealthBarFillDirection
 {
-	LEFT_TO_RIGHT("Left to right"),
-	RIGHT_TO_LEFT("Right to left"),
-	TOP_TO_BOTTOM("Top to bottom"),
+	LEFT_TO_RIGHT("Left to right"), RIGHT_TO_LEFT("Right to left"), TOP_TO_BOTTOM("Top to bottom"),
 	BOTTOM_TO_TOP("Bottom to top");
 
 	private final String displayName;

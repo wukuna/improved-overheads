@@ -87,6 +87,8 @@ Importing an appearance does not enable or disable sharing. Ordinary other-playe
 
 Optional HP regeneration timing requires RuneLite’s Regen Meter. Independent HP-cape and Rejuvenation timing stays hidden. Poison/venom timing starts after a visible damage tick and stops at cure or when an expected tick is overdue; it is an estimate.
 
+Under **My player → More → Timers and party → Styling**, choose separate HP-regeneration and poison/venom timer colors, plus timer background and text colors. Color pickers include transparency, and the choices are included in saved and exported Setups.
+
 ## Saving and transferring appearances
 
 Save up to 12 named **Setups** per RuneLite profile. Export or copy JSON, open Setups in the destination profile, preview the changes and apply them. Actor settings can be copied between groups and edited independently afterward.

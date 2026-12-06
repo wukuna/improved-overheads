@@ -2,14 +2,8 @@ package com.improvedoverheads;
 
 final class OverheadsLayout
 {
-	private static final double[][] CLOCKWISE_DIRECTIONS = {
-		{1.0, 0.5},
-		{0.0, 1.0},
-		{-1.0, 0.5},
-		{-1.0, -0.5},
-		{0.0, -1.0},
-		{1.0, -0.5}
-	};
+	private static final double[][] CLOCKWISE_DIRECTIONS = { { 1.0, 0.5 }, { 0.0, 1.0 }, { -1.0, 0.5 }, { -1.0, -0.5 },
+			{ 0.0, -1.0 }, { 1.0, -0.5 } };
 
 	private OverheadsLayout()
 	{
@@ -17,67 +11,34 @@ final class OverheadsLayout
 
 	static OverheadsOffset offsetFor(int position, int width, int height, int edgeCut)
 	{
-		return offsetFor(position, width, height, edgeCut, OverheadsLayoutShape.HEXAGONAL, OverheadsLayoutDirection.CLOCKWISE);
+		return offsetFor(position, width, height, edgeCut, OverheadsLayoutShape.HEXAGONAL,
+				OverheadsLayoutDirection.CLOCKWISE);
 	}
 
-	static OverheadsOffset offsetFor(
-		int position,
-		int width,
-		int height,
-		int edgeCut,
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection)
+	static OverheadsOffset offsetFor(int position, int width, int height, int edgeCut, OverheadsLayoutShape layoutShape,
+			OverheadsLayoutDirection layoutDirection)
 	{
 		return offsetFor(position, width, height, edgeCut, layoutShape, layoutDirection, 0.0, 0.0);
 	}
 
-	static OverheadsOffset offsetFor(
-		int position,
-		int width,
-		int height,
-		int edgeCut,
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		double xSpacing,
-		double ySpacing)
+	static OverheadsOffset offsetFor(int position, int width, int height, int edgeCut, OverheadsLayoutShape layoutShape,
+			OverheadsLayoutDirection layoutDirection, double xSpacing, double ySpacing)
 	{
-		return offsetFor(position, width, height, edgeCut, layoutShape, layoutDirection, OverheadsLayoutBehavior.INCREMENTAL, xSpacing, ySpacing, 0);
+		return offsetFor(position, width, height, edgeCut, layoutShape, layoutDirection,
+				OverheadsLayoutBehavior.INCREMENTAL, xSpacing, ySpacing, 0);
 	}
 
-	static OverheadsOffset offsetFor(
-		int position,
-		int width,
-		int height,
-		int edgeCut,
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		OverheadsLayoutBehavior layoutBehavior,
-		double xSpacing,
-		double ySpacing,
-		int minRadius)
+	static OverheadsOffset offsetFor(int position, int width, int height, int edgeCut, OverheadsLayoutShape layoutShape,
+			OverheadsLayoutDirection layoutDirection, OverheadsLayoutBehavior layoutBehavior, double xSpacing,
+			double ySpacing, int minRadius)
 	{
-		return offsetForAbsolutePosition(
-			absolutePositionFor(position, minRadius, layoutShape),
-			width,
-			height,
-			edgeCut,
-			layoutShape,
-			layoutDirection,
-			layoutBehavior,
-			xSpacing,
-			ySpacing);
+		return offsetForAbsolutePosition(absolutePositionFor(position, minRadius, layoutShape), width, height, edgeCut,
+				layoutShape, layoutDirection, layoutBehavior, xSpacing, ySpacing);
 	}
 
-	private static OverheadsOffset offsetForAbsolutePosition(
-		int position,
-		int width,
-		int height,
-		int edgeCut,
-		OverheadsLayoutShape layoutShape,
-		OverheadsLayoutDirection layoutDirection,
-		OverheadsLayoutBehavior layoutBehavior,
-		double xSpacing,
-		double ySpacing)
+	private static OverheadsOffset offsetForAbsolutePosition(int position, int width, int height, int edgeCut,
+			OverheadsLayoutShape layoutShape, OverheadsLayoutDirection layoutDirection,
+			OverheadsLayoutBehavior layoutBehavior, double xSpacing, double ySpacing)
 	{
 		if (position <= 0)
 		{
@@ -86,7 +47,8 @@ final class OverheadsLayout
 
 		if (layoutShape == OverheadsLayoutShape.DIAMOND)
 		{
-			return diamondOffsetFor(position, width, height, edgeCut, layoutDirection, layoutBehavior, xSpacing, ySpacing);
+			return diamondOffsetFor(position, width, height, edgeCut, layoutDirection, layoutBehavior, xSpacing,
+					ySpacing);
 		}
 
 		if (layoutShape == OverheadsLayoutShape.GRID)
@@ -136,15 +98,9 @@ final class OverheadsLayout
 		return new OverheadsOffset((int) Math.round(x), (int) Math.round(y));
 	}
 
-	private static OverheadsOffset diamondOffsetFor(
-		int position,
-		int width,
-		int height,
-		int edgeCut,
-		OverheadsLayoutDirection layoutDirection,
-		OverheadsLayoutBehavior layoutBehavior,
-		double xSpacing,
-		double ySpacing)
+	private static OverheadsOffset diamondOffsetFor(int position, int width, int height, int edgeCut,
+			OverheadsLayoutDirection layoutDirection, OverheadsLayoutBehavior layoutBehavior, double xSpacing,
+			double ySpacing)
 	{
 		int indexOnRing = position - 1;
 		int radius = 1;
@@ -169,33 +125,32 @@ final class OverheadsLayout
 		if (indexOnRing < radius)
 		{
 			double step = indexOnRing;
-			return new OverheadsOffset((int) Math.round(step * sideSpacing), (int) Math.round((-radius + step) * verticalSpacing));
+			return new OverheadsOffset((int) Math.round(step * sideSpacing),
+					(int) Math.round((-radius + step) * verticalSpacing));
 		}
 
 		if (indexOnRing < radius * 2)
 		{
 			double step = indexOnRing - radius;
-			return new OverheadsOffset((int) Math.round((radius - step) * sideSpacing), (int) Math.round(step * verticalSpacing));
+			return new OverheadsOffset((int) Math.round((radius - step) * sideSpacing),
+					(int) Math.round(step * verticalSpacing));
 		}
 
 		if (indexOnRing < radius * 3)
 		{
 			double step = indexOnRing - radius * 2;
-			return new OverheadsOffset((int) Math.round(-step * sideSpacing), (int) Math.round((radius - step) * verticalSpacing));
+			return new OverheadsOffset((int) Math.round(-step * sideSpacing),
+					(int) Math.round((radius - step) * verticalSpacing));
 		}
 
 		double step = indexOnRing - radius * 3;
-		return new OverheadsOffset((int) Math.round((-radius + step) * sideSpacing), (int) Math.round(-step * verticalSpacing));
+		return new OverheadsOffset((int) Math.round((-radius + step) * sideSpacing),
+				(int) Math.round(-step * verticalSpacing));
 	}
 
-	private static OverheadsOffset gridOffsetFor(
-		int position,
-		int width,
-		int height,
-		OverheadsLayoutDirection layoutDirection,
-		OverheadsLayoutBehavior layoutBehavior,
-		double xSpacing,
-		double ySpacing)
+	private static OverheadsOffset gridOffsetFor(int position, int width, int height,
+			OverheadsLayoutDirection layoutDirection, OverheadsLayoutBehavior layoutBehavior, double xSpacing,
+			double ySpacing)
 	{
 		int indexOnRing = position - 1;
 		int radius = 1;
@@ -257,15 +212,9 @@ final class OverheadsLayout
 		return new OverheadsOffset((int) Math.round(x * horizontalSpacing), (int) Math.round(y * verticalSpacing));
 	}
 
-	private static OverheadsOffset xOffsetFor(
-		int position,
-		int width,
-		int height,
-		int edgeCut,
-		OverheadsLayoutDirection layoutDirection,
-		OverheadsLayoutBehavior layoutBehavior,
-		double xSpacing,
-		double ySpacing)
+	private static OverheadsOffset xOffsetFor(int position, int width, int height, int edgeCut,
+			OverheadsLayoutDirection layoutDirection, OverheadsLayoutBehavior layoutBehavior, double xSpacing,
+			double ySpacing)
 	{
 		int indexOnRing = (position - 1) % 4;
 		int radius = (position - 1) / 4 + 1;
@@ -285,13 +234,17 @@ final class OverheadsLayout
 		switch (indexOnRing)
 		{
 			case 0:
-				return new OverheadsOffset((int) Math.round(radius * sideSpacing), (int) Math.round(-radius * verticalSpacing));
+				return new OverheadsOffset((int) Math.round(radius * sideSpacing),
+						(int) Math.round(-radius * verticalSpacing));
 			case 1:
-				return new OverheadsOffset((int) Math.round(radius * sideSpacing), (int) Math.round(radius * verticalSpacing));
+				return new OverheadsOffset((int) Math.round(radius * sideSpacing),
+						(int) Math.round(radius * verticalSpacing));
 			case 2:
-				return new OverheadsOffset((int) Math.round(-radius * sideSpacing), (int) Math.round(radius * verticalSpacing));
+				return new OverheadsOffset((int) Math.round(-radius * sideSpacing),
+						(int) Math.round(radius * verticalSpacing));
 			default:
-				return new OverheadsOffset((int) Math.round(-radius * sideSpacing), (int) Math.round(-radius * verticalSpacing));
+				return new OverheadsOffset((int) Math.round(-radius * sideSpacing),
+						(int) Math.round(-radius * verticalSpacing));
 		}
 	}
 
@@ -344,7 +297,8 @@ final class OverheadsLayout
 		return isPositionWithinRadiusLimit(position, 0, maxRadius, layoutShape);
 	}
 
-	static boolean isPositionWithinRadiusLimit(int position, int minRadius, int maxRadius, OverheadsLayoutShape layoutShape)
+	static boolean isPositionWithinRadiusLimit(int position, int minRadius, int maxRadius,
+			OverheadsLayoutShape layoutShape)
 	{
 		int limit = slotLimit(minRadius, maxRadius, layoutShape);
 		return position >= 0 && (limit == Integer.MAX_VALUE || position < limit);

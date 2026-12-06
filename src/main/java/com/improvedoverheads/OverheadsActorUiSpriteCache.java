@@ -30,23 +30,16 @@ final class OverheadsActorUiSpriteCache
 	@Inject
 	OverheadsActorUiSpriteCache(Client client)
 	{
-		this(
-			() -> safeGameCycle(client),
-			archiveId -> loadGroup(client, archiveId),
-			client::getSpriteOverrides);
+		this(() -> safeGameCycle(client), archiveId -> loadGroup(client, archiveId), client::getSpriteOverrides);
 	}
 
-	OverheadsActorUiSpriteCache(
-		IntSupplier gameCycleSupplier,
-		IntFunction<SpriteSource[]> groupLoader)
+	OverheadsActorUiSpriteCache(IntSupplier gameCycleSupplier, IntFunction<SpriteSource[]> groupLoader)
 	{
 		this(gameCycleSupplier, groupLoader, () -> null);
 	}
 
-	OverheadsActorUiSpriteCache(
-		IntSupplier gameCycleSupplier,
-		IntFunction<SpriteSource[]> groupLoader,
-		Supplier<Map<Integer, SpritePixels>> spriteOverrides)
+	OverheadsActorUiSpriteCache(IntSupplier gameCycleSupplier, IntFunction<SpriteSource[]> groupLoader,
+			Supplier<Map<Integer, SpritePixels>> spriteOverrides)
 	{
 		this.gameCycleSupplier = gameCycleSupplier;
 		this.groupLoader = groupLoader;
@@ -72,10 +65,7 @@ final class OverheadsActorUiSpriteCache
 			group.replaceSources(groupLoader.apply(archiveId), retryOnGameCycle(gameCycle));
 		}
 
-		return group.get(
-			spriteIndex,
-			gameCycle,
-			() -> groupLoader.apply(archiveId));
+		return group.get(spriteIndex, gameCycle, () -> groupLoader.apply(archiveId));
 	}
 
 	OverheadsSprite getResourcePackOverride(int spriteId)
@@ -119,15 +109,13 @@ final class OverheadsActorUiSpriteCache
 		return converted;
 	}
 
-	OverheadsSprite getPrayerIcon(
-		int prayerIndex,
-		int resourcePackSpriteId,
-		boolean showBackground)
+	OverheadsSprite getPrayerIcon(int prayerIndex, int resourcePackSpriteId, boolean showBackground)
 	{
 		return getPrayerIcon(prayerIndex, resourcePackSpriteId, showBackground, false);
 	}
 
-	OverheadsSprite getPrayerIcon(int prayerIndex, int resourcePackSpriteId, boolean showBackground, boolean removeNativeBackground)
+	OverheadsSprite getPrayerIcon(int prayerIndex, int resourcePackSpriteId, boolean showBackground,
+			boolean removeNativeBackground)
 	{
 		OverheadsSprite foreground = getResourcePackOverride(resourcePackSpriteId);
 		if (foreground == null)
@@ -141,7 +129,8 @@ final class OverheadsActorUiSpriteCache
 			if (nativePrayerSources.get(prayerIndex) != nativeIcon)
 			{
 				nativePrayerSources.put(prayerIndex, nativeIcon);
-				nativePrayerSymbols.put(prayerIndex, OverheadsNativePrayerSymbols.removeBacking(prayerIndex, nativeIcon));
+				nativePrayerSymbols.put(prayerIndex,
+						OverheadsNativePrayerSymbols.removeBacking(prayerIndex, nativeIcon));
 			}
 			return nativePrayerSymbols.get(prayerIndex);
 		}
@@ -162,9 +151,7 @@ final class OverheadsActorUiSpriteCache
 		}
 
 		ResourcePackPrayerSprite cached = resourcePackPrayerSprites.get(prayerIndex);
-		if (cached != null
-			&& cached.background == background
-			&& cached.foreground == foreground)
+		if (cached != null && cached.background == background && cached.foreground == foreground)
 		{
 			return cached.sprite;
 		}
@@ -176,9 +163,7 @@ final class OverheadsActorUiSpriteCache
 			return foreground;
 		}
 
-		resourcePackPrayerSprites.put(
-			prayerIndex,
-			new ResourcePackPrayerSprite(background, foreground, composed));
+		resourcePackPrayerSprites.put(prayerIndex, new ResourcePackPrayerSprite(background, foreground, composed));
 		return composed;
 	}
 
@@ -191,9 +176,7 @@ final class OverheadsActorUiSpriteCache
 		nativePrayerSymbols.clear();
 	}
 
-	private static OverheadsSprite composePrayerIcon(
-		OverheadsSprite background,
-		OverheadsSprite foreground)
+	private static OverheadsSprite composePrayerIcon(OverheadsSprite background, OverheadsSprite foreground)
 	{
 		int backgroundWidth = logicalWidth(background);
 		int backgroundHeight = logicalHeight(background);
@@ -208,10 +191,7 @@ final class OverheadsActorUiSpriteCache
 
 		try
 		{
-			BufferedImage canvas = new BufferedImage(
-				canvasWidth,
-				canvasHeight,
-				BufferedImage.TYPE_INT_ARGB);
+			BufferedImage canvas = new BufferedImage(canvasWidth, canvasHeight, BufferedImage.TYPE_INT_ARGB);
 			Graphics2D graphics = canvas.createGraphics();
 			try
 			{
@@ -241,11 +221,7 @@ final class OverheadsActorUiSpriteCache
 		return Math.max(sprite.getMaxHeight(), sprite.getOffsetY() + sprite.getHeight());
 	}
 
-	private static void drawCentered(
-		Graphics2D graphics,
-		OverheadsSprite sprite,
-		int canvasWidth,
-		int canvasHeight)
+	private static void drawCentered(Graphics2D graphics, OverheadsSprite sprite, int canvasWidth, int canvasHeight)
 	{
 		int logicalWidth = logicalWidth(sprite);
 		int logicalHeight = logicalHeight(sprite);
@@ -326,14 +302,9 @@ final class OverheadsActorUiSpriteCache
 		private static OverheadsSprite convert(SpritePixels spritePixels)
 		{
 			BufferedImage image = spritePixels.toBufferedImage();
-			return image == null
-				? null
-				: new OverheadsSprite(
-					image,
-					spritePixels.getMaxWidth(),
-					spritePixels.getMaxHeight(),
-					spritePixels.getOffsetX(),
-					spritePixels.getOffsetY());
+			return image == null ? null
+					: new OverheadsSprite(image, spritePixels.getMaxWidth(), spritePixels.getMaxHeight(),
+							spritePixels.getOffsetX(), spritePixels.getOffsetY());
 		}
 	}
 
@@ -355,10 +326,7 @@ final class OverheadsActorUiSpriteCache
 		private final OverheadsSprite foreground;
 		private final OverheadsSprite sprite;
 
-		private ResourcePackPrayerSprite(
-			OverheadsSprite background,
-			OverheadsSprite foreground,
-			OverheadsSprite sprite)
+		private ResourcePackPrayerSprite(OverheadsSprite background, OverheadsSprite foreground, OverheadsSprite sprite)
 		{
 			this.background = background;
 			this.foreground = foreground;
@@ -399,10 +367,7 @@ final class OverheadsActorUiSpriteCache
 			}
 		}
 
-		private OverheadsSprite get(
-			int spriteIndex,
-			int gameCycle,
-			Supplier<SpriteSource[]> groupReloader)
+		private OverheadsSprite get(int spriteIndex, int gameCycle, Supplier<SpriteSource[]> groupReloader)
 		{
 			OverheadsSprite converted = convertedSprites.get(spriteIndex);
 			if (converted != null)
@@ -427,8 +392,7 @@ final class OverheadsActorUiSpriteCache
 				}
 				else
 				{
-					failedSpriteRetries.replaceAll(
-						(index, ignored) -> retryOnGameCycle(gameCycle));
+					failedSpriteRetries.replaceAll((index, ignored) -> retryOnGameCycle(gameCycle));
 				}
 			}
 

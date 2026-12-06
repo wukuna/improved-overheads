@@ -23,9 +23,7 @@ final class OverheadsNpcOverheadHeight
 
 		try
 		{
-			return decode(client.getIndexConfig().loadData(
-				NPC_CONFIG_ARCHIVE,
-				npcDefinitionId));
+			return decode(client.getIndexConfig().loadData(NPC_CONFIG_ARCHIVE, npcDefinitionId));
 		}
 		catch (RuntimeException ex)
 		{
@@ -219,8 +217,7 @@ final class OverheadsNpcOverheadHeight
 		private int readUnsignedShort()
 		{
 			require(2);
-			int value = ((data[offset] & 0xFF) << 8)
-				| (data[offset + 1] & 0xFF);
+			int value = ((data[offset] & 0xFF) << 8) | (data[offset + 1] & 0xFF);
 			offset += 2;
 			return value;
 		}

@@ -2,19 +2,18 @@ package com.improvedoverheads;
 
 public enum OverheadsOrientation
 {
-    HORIZONTAL("Horizontal"),
-    VERTICAL("Vertical");
+	HORIZONTAL("Horizontal"), VERTICAL("Vertical");
 
-    private final String label;
+	private final String label;
 
-    OverheadsOrientation(String label)
-    {
-        this.label = label;
-    }
+	OverheadsOrientation(String label)
+	{
+		this.label = label;
+	}
 
-    @Override
-    public String toString()
-    {
-        return label;
-    }
+	@Override
+	public String toString()
+	{
+		return label;
+	}
 }

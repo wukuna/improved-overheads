@@ -2,9 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsTargetDetection
 {
-	FOOTPRINT("Footprint"),
-	HEALTH_SCALE("Public health scale"),
-	EITHER("Either");
+	FOOTPRINT("Footprint"), HEALTH_SCALE("Public health scale"), EITHER("Either");
 
 	private final String displayName;
 

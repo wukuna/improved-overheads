@@ -12,9 +12,8 @@ public class OverheadsXbrScalerTest
 	@Test
 	public void solidPixelRemainsSolidAtTwiceTheSize()
 	{
-		assertArrayEquals(
-			new int[]{0xFF336699, 0xFF336699, 0xFF336699, 0xFF336699},
-			OverheadsXbrScaler.scale2x(new int[]{0xFF336699}, 1, 1));
+		assertArrayEquals(new int[] { 0xFF336699, 0xFF336699, 0xFF336699, 0xFF336699 },
+				OverheadsXbrScaler.scale2x(new int[] { 0xFF336699 }, 1, 1));
 	}
 
 	@Test
@@ -22,19 +21,10 @@ public class OverheadsXbrScalerTest
 	{
 		int white = 0xFFFFFFFF;
 		int black = 0xFF000000;
-		int[] source = {
-			white, white, black,
-			white, black, black,
-			black, black, black
-		};
-		int[] expected = {
-			white, white, white, 0xFFBFBFBF, black, black,
-			white, white, white, 0xFF3F3F3F, black, black,
-			white, white, 0xFF7F7F7F, black, black, black,
-			0xFFBFBFBF, 0xFF3F3F3F, black, black, black, black,
-			black, black, black, black, black, black,
-			black, black, black, black, black, black
-		};
+		int[] source = { white, white, black, white, black, black, black, black, black };
+		int[] expected = { white, white, white, 0xFFBFBFBF, black, black, white, white, white, 0xFF3F3F3F, black, black,
+				white, white, 0xFF7F7F7F, black, black, black, 0xFFBFBFBF, 0xFF3F3F3F, black, black, black, black,
+				black, black, black, black, black, black, black, black, black, black, black, black };
 
 		assertArrayEquals(expected, OverheadsXbrScaler.scale2x(source, 3, 3));
 	}
@@ -44,19 +34,9 @@ public class OverheadsXbrScalerTest
 	{
 		int transparent = 0;
 		int red = 0xFFFF0000;
-		int[] source = {
-			transparent, transparent, transparent,
-			transparent, red, red,
-			transparent, red, red
-		};
-		int[] expected = {
-			0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0,
-			0, 0, 0x0FFF0000, 0xBFFF0000, red, red,
-			0, 0, 0xBFFF0000, red, red, red,
-			0, 0, red, red, red, red,
-			0, 0, red, red, red, red
-		};
+		int[] source = { transparent, transparent, transparent, transparent, red, red, transparent, red, red };
+		int[] expected = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x0FFF0000, 0xBFFF0000, red, red, 0, 0, 0xBFFF0000,
+				red, red, red, 0, 0, red, red, red, red, 0, 0, red, red, red, red };
 
 		assertArrayEquals(expected, OverheadsXbrScaler.scale2x(source, 3, 3));
 	}
@@ -66,16 +46,14 @@ public class OverheadsXbrScalerTest
 	{
 		int[] source = new int[7 * 5];
 		long state = 0x12345678L;
-		int[] alpha = {0, 64, 128, 192, 255};
+		int[] alpha = { 0, 64, 128, 192, 255 };
 		for (int i = 0; i < source.length; i++)
 		{
 			state = (state * 1_664_525L + 1_013_904_223L) & 0xFFFFFFFFL;
 			source[i] = alpha[i % alpha.length] << 24 | (int) state & 0xFFFFFF;
 		}
 
-		assertEquals(
-			598_272_104,
-			Arrays.hashCode(OverheadsXbrScaler.scale2x(source, 7, 5)));
+		assertEquals(598_272_104, Arrays.hashCode(OverheadsXbrScaler.scale2x(source, 7, 5)));
 	}
 
 	@Test

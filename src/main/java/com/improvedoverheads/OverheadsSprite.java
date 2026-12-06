@@ -15,20 +15,12 @@ final class OverheadsSprite
 	private final int offsetY;
 	private volatile BufferedImage xbr2xImage;
 
-	OverheadsSprite(
-		BufferedImage image,
-		int offsetX,
-		int offsetY)
+	OverheadsSprite(BufferedImage image, int offsetX, int offsetY)
 	{
 		this(image, image.getWidth(), image.getHeight(), offsetX, offsetY);
 	}
 
-	OverheadsSprite(
-		BufferedImage image,
-		int maxWidth,
-		int maxHeight,
-		int offsetX,
-		int offsetY)
+	OverheadsSprite(BufferedImage image, int maxWidth, int maxHeight, int offsetX, int offsetY)
 	{
 		this.image = image;
 		this.width = image.getWidth();
@@ -61,12 +53,8 @@ final class OverheadsSprite
 				return null;
 			}
 
-			return new OverheadsSprite(
-				image,
-				sprite.getMaxWidth(),
-				sprite.getMaxHeight(),
-				sprite.getOffsetX(),
-				sprite.getOffsetY());
+			return new OverheadsSprite(image, sprite.getMaxWidth(), sprite.getMaxHeight(), sprite.getOffsetX(),
+					sprite.getOffsetY());
 		}
 		catch (RuntimeException ex)
 		{
@@ -79,13 +67,9 @@ final class OverheadsSprite
 		return image;
 	}
 
-	BufferedImage getImageForScaling(
-		OverheadsSpriteScalingMode scalingMode,
-		int targetWidth,
-		int targetHeight)
+	BufferedImage getImageForScaling(OverheadsSpriteScalingMode scalingMode, int targetWidth, int targetHeight)
 	{
-		if (scalingMode != OverheadsSpriteScalingMode.XBR
-			|| targetWidth <= width && targetHeight <= height)
+		if (scalingMode != OverheadsSpriteScalingMode.XBR || targetWidth <= width && targetHeight <= height)
 		{
 			return image;
 		}

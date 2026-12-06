@@ -37,14 +37,8 @@ public class OverheadsRenderLayoutTest
 		Graphics2D graphics = graphics();
 		try
 		{
-			OverheadsRenderLayout layout = OverheadsRenderLayout.create(
-				sprite,
-				null,
-				null,
-				null,
-				"",
-				graphics.getFontMetrics(),
-				0);
+			OverheadsRenderLayout layout = OverheadsRenderLayout.create(sprite, null, null, null, "",
+					graphics.getFontMetrics(), 0);
 
 			assertEquals(10, layout.getWidth());
 			assertEquals(8, layout.getHeight());
@@ -64,14 +58,8 @@ public class OverheadsRenderLayoutTest
 		Graphics2D graphics = graphics();
 		try
 		{
-			OverheadsRenderLayout layout = OverheadsRenderLayout.create(
-				sprite,
-				null,
-				null,
-				null,
-				"",
-				graphics.getFontMetrics(),
-				0);
+			OverheadsRenderLayout layout = OverheadsRenderLayout.create(sprite, null, null, null, "",
+					graphics.getFontMetrics(), 0);
 
 			assertEquals(48, layout.getWidth());
 			assertEquals(9, layout.getHeight());
@@ -91,14 +79,8 @@ public class OverheadsRenderLayoutTest
 		Graphics2D graphics = graphics();
 		try
 		{
-			OverheadsRenderLayout layout = OverheadsRenderLayout.create(
-				first,
-				null,
-				second,
-				null,
-				"",
-				graphics.getFontMetrics(),
-				0);
+			OverheadsRenderLayout layout = OverheadsRenderLayout.create(first, null, second, null, "",
+					graphics.getFontMetrics(), 0);
 
 			int firstVisualRight = layout.getFirstX() + first.getOffsetX() + first.getWidth();
 			int secondVisualLeft = layout.getSecondX() + second.getOffsetX();
@@ -119,14 +101,7 @@ public class OverheadsRenderLayoutTest
 		{
 			FontMetrics metrics = graphics.getFontMetrics();
 			String text = "123456789";
-			OverheadsRenderLayout layout = OverheadsRenderLayout.create(
-				null,
-				null,
-				null,
-				null,
-				text,
-				metrics,
-				0);
+			OverheadsRenderLayout layout = OverheadsRenderLayout.create(null, null, null, null, text, metrics, 0);
 
 			assertEquals(metrics.stringWidth(text) + 1, layout.getWidth());
 			assertEquals(metrics.getAscent() + metrics.getDescent() + 1, layout.getHeight());
@@ -143,10 +118,10 @@ public class OverheadsRenderLayoutTest
 		Graphics2D graphics = graphics();
 		try
 		{
-			OverheadsRenderLayout base = OverheadsRenderLayout.create(
-				null, null, null, null, "10", graphics.getFontMetrics(), 0);
-			OverheadsRenderLayout shifted = OverheadsRenderLayout.create(
-				null, null, null, null, "10", graphics.getFontMetrics(), 4);
+			OverheadsRenderLayout base = OverheadsRenderLayout.create(null, null, null, null, "10",
+					graphics.getFontMetrics(), 0);
+			OverheadsRenderLayout shifted = OverheadsRenderLayout.create(null, null, null, null, "10",
+					graphics.getFontMetrics(), 4);
 
 			assertEquals(base.getTextBaseline() + 4, shifted.getTextBaseline());
 			assertTrue(shifted.getHeight() > base.getHeight());
@@ -165,22 +140,13 @@ public class OverheadsRenderLayoutTest
 		Graphics2D graphics = graphics();
 		try
 		{
-			OverheadsRenderLayout layout = OverheadsRenderLayout.create(
-				first,
-				null,
-				second,
-				null,
-				"",
-				graphics.getFontMetrics(),
-				0,
-				200);
+			OverheadsRenderLayout layout = OverheadsRenderLayout.create(first, null, second, null, "",
+					graphics.getFontMetrics(), 0, 200);
 
-			int firstVisualLeft = layout.getFirstX()
-				+ OverheadsRenderLayout.scaleCoordinate(first.getOffsetX(), 200);
-			int firstVisualRight = firstVisualLeft
-				+ OverheadsRenderLayout.width(first, 200);
+			int firstVisualLeft = layout.getFirstX() + OverheadsRenderLayout.scaleCoordinate(first.getOffsetX(), 200);
+			int firstVisualRight = firstVisualLeft + OverheadsRenderLayout.width(first, 200);
 			int secondVisualLeft = layout.getSecondX()
-				+ OverheadsRenderLayout.scaleCoordinate(second.getOffsetX(), 200);
+					+ OverheadsRenderLayout.scaleCoordinate(second.getOffsetX(), 200);
 			assertEquals(firstVisualRight + 4, secondVisualLeft);
 			assertEquals(44, layout.getWidth());
 			assertEquals(24, layout.getHeight());
@@ -199,8 +165,7 @@ public class OverheadsRenderLayoutTest
 		{
 			Font scaledFont = OverheadsOverlay.scaleFont(graphics.getFont(), 150);
 			FontMetrics metrics = graphics.getFontMetrics(scaledFont);
-			OverheadsRenderLayout layout = OverheadsRenderLayout.create(
-				null, null, null, null, "123", metrics, 0, 150);
+			OverheadsRenderLayout layout = OverheadsRenderLayout.create(null, null, null, null, "123", metrics, 0, 150);
 
 			assertEquals(18.0f, scaledFont.getSize2D(), 0.01f);
 			assertEquals(metrics.stringWidth("123") + 2, layout.getWidth());
@@ -221,15 +186,8 @@ public class OverheadsRenderLayoutTest
 		return graphics;
 	}
 
-	private static OverheadsSprite sprite(
-		int width,
-		int height,
-		int offsetX,
-		int offsetY)
+	private static OverheadsSprite sprite(int width, int height, int offsetX, int offsetY)
 	{
-		return new OverheadsSprite(
-			new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB),
-			offsetX,
-			offsetY);
+		return new OverheadsSprite(new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB), offsetX, offsetY);
 	}
 }

@@ -17,17 +17,8 @@ final class OverheadsRenderLayout
 	private final int width;
 	private final int height;
 
-	private OverheadsRenderLayout(
-		int firstX,
-		int secondX,
-		int middleX,
-		int lastX,
-		int spriteY,
-		int textX,
-		int textBaseline,
-		int middleRepeatCount,
-		int width,
-		int height)
+	private OverheadsRenderLayout(int firstX, int secondX, int middleX, int lastX, int spriteY, int textX,
+			int textBaseline, int middleRepeatCount, int width, int height)
 	{
 		this.firstX = firstX;
 		this.secondX = secondX;
@@ -41,27 +32,14 @@ final class OverheadsRenderLayout
 		this.height = height;
 	}
 
-	static OverheadsRenderLayout create(
-		OverheadsSprite first,
-		OverheadsSprite middle,
-		OverheadsSprite second,
-		OverheadsSprite last,
-		String text,
-		FontMetrics metrics,
-		int textYOffset)
+	static OverheadsRenderLayout create(OverheadsSprite first, OverheadsSprite middle, OverheadsSprite second,
+			OverheadsSprite last, String text, FontMetrics metrics, int textYOffset)
 	{
 		return create(first, middle, second, last, text, metrics, textYOffset, 100);
 	}
 
-	static OverheadsRenderLayout create(
-		OverheadsSprite first,
-		OverheadsSprite middle,
-		OverheadsSprite second,
-		OverheadsSprite last,
-		String text,
-		FontMetrics metrics,
-		int textYOffset,
-		int scalePercent)
+	static OverheadsRenderLayout create(OverheadsSprite first, OverheadsSprite middle, OverheadsSprite second,
+			OverheadsSprite last, String text, FontMetrics metrics, int textYOffset, int scalePercent)
 	{
 		scalePercent = clampScalePercent(scalePercent);
 		int textWidth = metrics.stringWidth(text);
@@ -101,8 +79,8 @@ final class OverheadsRenderLayout
 		int scaledTextYOffset = scaleCoordinate(textYOffset, scalePercent);
 		int textShadowOffset = scaleDimension(1, scalePercent);
 		int textBaseline = textOnly
-			? scaledTextYOffset + (scaledDefaultHeight - metrics.getHeight()) / 2 + metrics.getAscent()
-			: scaledTextYOffset + scaleDimension(15, scalePercent);
+				? scaledTextYOffset + (scaledDefaultHeight - metrics.getHeight()) / 2 + metrics.getAscent()
+				: scaledTextYOffset + scaleDimension(15, scalePercent);
 
 		Bounds bounds = new Bounds();
 		bounds.include(first, firstX, 0, scalePercent);
@@ -114,11 +92,8 @@ final class OverheadsRenderLayout
 		bounds.include(last, lastX, 0, scalePercent);
 		if (!text.isEmpty())
 		{
-			bounds.include(
-				textX,
-				textBaseline - metrics.getAscent(),
-				textX + Math.max(1, textWidth) + textShadowOffset,
-				textBaseline + metrics.getDescent() + textShadowOffset);
+			bounds.include(textX, textBaseline - metrics.getAscent(), textX + Math.max(1, textWidth) + textShadowOffset,
+					textBaseline + metrics.getDescent() + textShadowOffset);
 		}
 
 		if (!bounds.isInitialized())
@@ -127,9 +102,7 @@ final class OverheadsRenderLayout
 		}
 
 		int translateX = -Math.floorDiv(bounds.getMinX() + bounds.getMaxX(), 2);
-		int translateY = textOnly
-			? -scaledDefaultHeight / 2
-			: -Math.floorDiv(bounds.getMinY() + bounds.getMaxY(), 2);
+		int translateY = textOnly ? -scaledDefaultHeight / 2 : -Math.floorDiv(bounds.getMinY() + bounds.getMaxY(), 2);
 		int translatedMinY = bounds.getMinY() + translateY;
 		int translatedMaxY = bounds.getMaxY() + translateY;
 		int centeredHeight = 2 * Math.max(Math.abs(translatedMinY), Math.abs(translatedMaxY));
@@ -138,17 +111,9 @@ final class OverheadsRenderLayout
 		{
 			measuredHeight = Math.max(measuredHeight, centeredHeight);
 		}
-		return new OverheadsRenderLayout(
-			firstX + translateX,
-			secondX + translateX,
-			middleX + translateX,
-			lastX + translateX,
-			translateY,
-			textX + translateX,
-			textBaseline + translateY,
-			repeatCount,
-			bounds.getMaxX() - bounds.getMinX(),
-			measuredHeight);
+		return new OverheadsRenderLayout(firstX + translateX, secondX + translateX, middleX + translateX,
+				lastX + translateX, translateY, textX + translateX, textBaseline + translateY, repeatCount,
+				bounds.getMaxX() - bounds.getMinX(), measuredHeight);
 	}
 
 	int getFirstX()
@@ -167,8 +132,8 @@ final class OverheadsRenderLayout
 		int textWidth = metrics.stringWidth(text);
 		int baseline = (metrics.getAscent() - metrics.getDescent()) / 2;
 		return new OverheadsRenderLayout(-width / 2 - offsetX(sprite, scale), 0, 0, 0,
-			-height / 2 - scaleCoordinate(sprite.getOffsetY(), scale), -textWidth / 2, baseline, 0,
-			Math.max(width, textWidth + 1), Math.max(height, metrics.getAscent() + metrics.getDescent() + 1));
+				-height / 2 - scaleCoordinate(sprite.getOffsetY(), scale), -textWidth / 2, baseline, 0,
+				Math.max(width, textWidth + 1), Math.max(height, metrics.getAscent() + metrics.getDescent() + 1));
 	}
 
 	int getSecondX()
@@ -241,11 +206,8 @@ final class OverheadsRenderLayout
 		return sprite == null ? 0 : scaleCoordinate(sprite.getOffsetX(), scalePercent);
 	}
 
-	private static boolean allNull(
-		OverheadsSprite first,
-		OverheadsSprite middle,
-		OverheadsSprite second,
-		OverheadsSprite last)
+	private static boolean allNull(OverheadsSprite first, OverheadsSprite middle, OverheadsSprite second,
+			OverheadsSprite last)
 	{
 		return first == null && middle == null && second == null && last == null;
 	}
@@ -267,11 +229,8 @@ final class OverheadsRenderLayout
 
 			int left = x + scaleCoordinate(sprite.getOffsetX(), scalePercent);
 			int top = y + scaleCoordinate(sprite.getOffsetY(), scalePercent);
-			include(
-				left,
-				top,
-				left + scaleDimension(sprite.getWidth(), scalePercent),
-				top + scaleDimension(sprite.getHeight(), scalePercent));
+			include(left, top, left + scaleDimension(sprite.getWidth(), scalePercent),
+					top + scaleDimension(sprite.getHeight(), scalePercent));
 		}
 
 		private void include(int left, int top, int right, int bottom)

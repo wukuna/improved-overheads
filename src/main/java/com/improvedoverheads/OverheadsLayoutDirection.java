@@ -2,8 +2,7 @@ package com.improvedoverheads;
 
 public enum OverheadsLayoutDirection
 {
-	CLOCKWISE("Clockwise"),
-	COUNTERCLOCKWISE("Counterclockwise");
+	CLOCKWISE("Clockwise"), COUNTERCLOCKWISE("Counterclockwise");
 
 	private final String name;
 

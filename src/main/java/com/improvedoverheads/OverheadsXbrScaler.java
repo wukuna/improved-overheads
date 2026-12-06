@@ -55,9 +55,8 @@ final class OverheadsXbrScaler
 
 	static int[] scale2x(int[] source, int width, int height)
 	{
-		if (source == null || width <= 0 || height <= 0
-			|| (long) width * height > source.length
-			|| (long) width * height * 4 > Integer.MAX_VALUE)
+		if (source == null || width <= 0 || height <= 0 || (long) width * height > source.length
+				|| (long) width * height * 4 > Integer.MAX_VALUE)
 		{
 			throw new IllegalArgumentException("invalid source dimensions");
 		}
@@ -75,15 +74,8 @@ final class OverheadsXbrScaler
 		return destination;
 	}
 
-	private static void scalePixel(
-		int[] source,
-		int width,
-		int height,
-		int x,
-		int y,
-		int[] destination,
-		int scaledWidth,
-		int[] output)
+	private static void scalePixel(int[] source, int width, int height, int x, int y, int[] destination,
+			int scaledWidth, int[] output)
 	{
 		int a1 = pixel(source, width, height, x - 1, y - 2);
 		int b1 = pixel(source, width, height, x, y - 2);
@@ -126,45 +118,22 @@ final class OverheadsXbrScaler
 		destination[row + scaledWidth + 1] = output[3];
 	}
 
-	private static void kernel(
-		int pe,
-		int pi,
-		int ph,
-		int pf,
-		int pg,
-		int pc,
-		int pd,
-		int pb,
-		int f4,
-		int i4,
-		int h5,
-		int i5,
-		int[] output,
-		int n1Index,
-		int n2Index,
-		int n3Index)
+	private static void kernel(int pe, int pi, int ph, int pf, int pg, int pc, int pd, int pb, int f4, int i4, int h5,
+			int i5, int[] output, int n1Index, int n2Index, int n3Index)
 	{
 		if (pe == ph || pe == pf)
 		{
 			return;
 		}
 
-		double e = difference(pe, pc, true)
-			+ difference(pe, pg, true)
-			+ difference(pi, h5, true)
-			+ difference(pi, f4, true)
-			+ quadrupled(difference(ph, pf, false));
-		double i = difference(ph, pd, true)
-			+ difference(ph, i5, true)
-			+ difference(pf, i4, true)
-			+ difference(pf, pb, true)
-			+ quadrupled(difference(pe, pi, true));
+		double e = difference(pe, pc, true) + difference(pe, pg, true) + difference(pi, h5, true)
+				+ difference(pi, f4, true) + quadrupled(difference(ph, pf, false));
+		double i = difference(ph, pd, true) + difference(ph, i5, true) + difference(pf, i4, true)
+				+ difference(pf, pb, true) + quadrupled(difference(pe, pi, true));
 		int px = difference(pe, pf, true) <= difference(pe, ph, true) ? pf : ph;
 
-		boolean edgeRule = e < i
-			&& (!isEqual(pf, pb, true) && !isEqual(ph, pd, true)
-				|| isEqual(pe, pi, true) && (!isEqual(pf, i4, true) && !isEqual(ph, i5, true))
-				|| isEqual(pe, pg, true)
+		boolean edgeRule = e < i && (!isEqual(pf, pb, true) && !isEqual(ph, pd, true)
+				|| isEqual(pe, pi, true) && (!isEqual(pf, i4, true) && !isEqual(ph, i5, true)) || isEqual(pe, pg, true)
 				|| isEqual(pe, pc, true));
 		if (edgeRule)
 		{
@@ -229,20 +198,12 @@ final class OverheadsXbrScaler
 		double secondGreen = second >> 8 & 0xFF;
 		double secondBlue = second & 0xFF;
 		double yDifference = Math.abs(
-			(firstRed - secondRed) * 0.299
-				+ (firstGreen - secondGreen) * 0.587
-				+ (firstBlue - secondBlue) * 0.114);
-		double uDifference = Math.abs(
-			(firstRed - secondRed) * -0.168736
-				+ (firstGreen - secondGreen) * -0.331264
+				(firstRed - secondRed) * 0.299 + (firstGreen - secondGreen) * 0.587 + (firstBlue - secondBlue) * 0.114);
+		double uDifference = Math.abs((firstRed - secondRed) * -0.168736 + (firstGreen - secondGreen) * -0.331264
 				+ (firstBlue - secondBlue) * 0.5);
-		double vDifference = Math.abs(
-			(firstRed - secondRed) * 0.5
-				+ (firstGreen - secondGreen) * -0.418688
+		double vDifference = Math.abs((firstRed - secondRed) * 0.5 + (firstGreen - secondGreen) * -0.418688
 				+ (firstBlue - secondBlue) * -0.081312);
-		return yDifference * THRESHOLD_Y
-			+ uDifference * THRESHOLD_U
-			+ vDifference * THRESHOLD_V;
+		return yDifference * THRESHOLD_Y + uDifference * THRESHOLD_U + vDifference * THRESHOLD_V;
 	}
 
 	private static boolean isEqual(int first, int second, boolean scaleAlpha)
@@ -334,12 +295,9 @@ final class OverheadsXbrScaler
 		}
 		else
 		{
-			red = (secondWeight * (second >> 16 & 0xFF)
-				+ firstWeight * (first >> 16 & 0xFF)) / divisor;
-			green = (secondWeight * (second >> 8 & 0xFF)
-				+ firstWeight * (first >> 8 & 0xFF)) / divisor;
-			blue = (secondWeight * (second & 0xFF)
-				+ firstWeight * (first & 0xFF)) / divisor;
+			red = (secondWeight * (second >> 16 & 0xFF) + firstWeight * (first >> 16 & 0xFF)) / divisor;
+			green = (secondWeight * (second >> 8 & 0xFF) + firstWeight * (first >> 8 & 0xFF)) / divisor;
+			blue = (secondWeight * (second & 0xFF) + firstWeight * (first & 0xFF)) / divisor;
 		}
 		int alpha = (secondWeight * secondAlpha + firstWeight * firstAlpha) / divisor;
 		return alpha << 24 | red << 16 | green << 8 | blue;

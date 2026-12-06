@@ -31,10 +31,8 @@ final class OverheadsActorUiVisibilityTracker
 		{
 			boolean active = enabled;
 			boolean actor = renderable instanceof Actor;
-			boolean requiresNativeUi = active
-				&& ui
-				&& actor
-				&& (requiresNativeUi((Actor) renderable) || nativeException((Actor) renderable));
+			boolean requiresNativeUi = active && ui && actor
+					&& (requiresNativeUi((Actor) renderable) || nativeException((Actor) renderable));
 			if (active && ui && actor)
 			{
 				Actor acceptedActor = (Actor) renderable;
@@ -58,43 +56,49 @@ final class OverheadsActorUiVisibilityTracker
 		}
 	};
 
-    private Set<Integer> nativeExceptions = Collections.emptySet();
+	private Set<Integer> nativeExceptions = Collections.emptySet();
 
-    void setNativeExceptions(String value)
-    {
-        Set<Integer> ids = new HashSet<>();
-        if (value != null && value.length() <= 4096)
-        {
-            for (String part : value.split(","))
-            {
-                try
-                {
-                    int id = Integer.parseInt(part.trim());
-                    if (id >= 0) { ids.add(id); }
-                }
-                catch (NumberFormatException ignored) { }
-            }
-        }
-        nativeExceptions = ids;
-    }
+	void setNativeExceptions(String value)
+	{
+		Set<Integer> ids = new HashSet<>();
+		if (value != null && value.length() <= 4096)
+		{
+			for (String part : value.split(","))
+			{
+				try
+				{
+					int id = Integer.parseInt(part.trim());
+					if (id >= 0)
+					{
+						ids.add(id);
+					}
+				}
+				catch (NumberFormatException ignored)
+				{
+				}
+			}
+		}
+		nativeExceptions = ids;
+	}
 
-    boolean nativeException(Actor actor)
-    {
-        if (!(actor instanceof NPC)) { return false; }
-        NPC npc = (NPC) actor;
-        NPCComposition composition = npc.getTransformedComposition();
-        return nativeExceptions.contains(npc.getId())
-            || composition != null && nativeExceptions.contains(composition.getId());
-    }
+	boolean nativeException(Actor actor)
+	{
+		if (!(actor instanceof NPC))
+		{
+			return false;
+		}
+		NPC npc = (NPC) actor;
+		NPCComposition composition = npc.getTransformedComposition();
+		return nativeExceptions.contains(npc.getId())
+				|| composition != null && nativeExceptions.contains(composition.getId());
+	}
 
 	private volatile boolean enabled;
 	private volatile int cachedGameCycle = Integer.MIN_VALUE;
 	private volatile Integer cachedGameCycleValue = Integer.MIN_VALUE;
 
 	@Inject
-	OverheadsActorUiVisibilityTracker(
-		Client client,
-		RenderCallbackManager renderCallbackManager)
+	OverheadsActorUiVisibilityTracker(Client client, RenderCallbackManager renderCallbackManager)
 	{
 		this.client = client;
 		this.renderCallbackManager = renderCallbackManager;
@@ -158,8 +162,7 @@ final class OverheadsActorUiVisibilityTracker
 
 	boolean retainedNativeUi(Actor actor, int gameCycle)
 	{
-		return actor != null
-			&& acceptedOn(nativeUiOnGameCycle.getOrDefault(actor, Integer.MIN_VALUE), gameCycle);
+		return actor != null && acceptedOn(nativeUiOnGameCycle.getOrDefault(actor, Integer.MIN_VALUE), gameCycle);
 	}
 
 	void discardBefore(int oldestGameCycle)
@@ -200,54 +203,39 @@ final class OverheadsActorUiVisibilityTracker
 		return observedGameCycle == gameCycle;
 	}
 
-	static boolean shouldSuppressActorUi(
-		boolean enabled,
-		boolean ui,
-		boolean actor,
-		boolean requiresNativeUi)
+	static boolean shouldSuppressActorUi(boolean enabled, boolean ui, boolean actor, boolean requiresNativeUi)
 	{
 		return enabled && ui && actor && !requiresNativeUi;
 	}
 
 	static boolean requiresNativeUi(Actor actor)
 	{
-        if (!(actor instanceof NPC)) { return false; }
-        NPC npc = (NPC) actor;
-        NPCComposition composition = npc.getTransformedComposition();
-        return isSpecialBarCompatibilityNpc(npc.getId())
-            || composition != null && isSpecialBarCompatibilityNpc(composition.getId());
+		if (!(actor instanceof NPC))
+		{
+			return false;
+		}
+		NPC npc = (NPC) actor;
+		NPCComposition composition = npc.getTransformedComposition();
+		return isSpecialBarCompatibilityNpc(npc.getId())
+				|| composition != null && isSpecialBarCompatibilityNpc(composition.getId());
 	}
 
 	static boolean isSpecialBarCompatibilityNpc(int npcId)
 	{
-		return usesDoomChargeBar(npcId)
-			|| npcId == NpcID.TOA_KEPHRI_BOSS_SHIELDED
-			|| npcId == NpcID.TOA_KEPHRI_BOSS_WEAK
-			|| npcId == NpcID.TOA_KEPHRI_BOSS_ENRAGE
-			|| npcId == NpcID.TOA_KEPHRI_BOSS_DEAD
-			|| npcId == NpcID.YAMA_VOIDFLARE
-			|| npcId == NpcID.ENT_TOTEMS_SITE_ICON
-			|| npcId == NpcID.GATHERING_EVENT_SAPLING_NPC_HPBAR_1X1
-			|| npcId == NpcID.GATHERING_EVENT_SAPLING_NPC_HPBAR_2X2
-			|| npcId == NpcID.RAIDS_ICEDEMON_NONCOMBAT
-			|| npcId == NpcID.MM_LAB_TABLE_BAR
-			|| npcId == NpcID.WHISPERER
-			|| npcId == NpcID.WHISPERER_MELEE
-			|| npcId == NpcID.WHISPERER_QUEST
-			|| npcId == NpcID.WHISPERER_MELEE_QUEST
-			|| npcId == NpcID.VERZIK_PILLAR_NPC
-			|| npcId == NpcID.VERZIK_COLLAPSING_PILLAR_NPC
-			|| npcId == NpcID.VERZIK_STORY_PILLAR_NPC
-			|| npcId == NpcID.VERZIK_STORY_COLLAPSING_PILLAR_NPC
-			|| npcId == NpcID.VERZIK_HARD_PILLAR_NPC
-			|| npcId == NpcID.VERZIK_HARD_COLLAPSING_PILLAR_NPC;
+		return usesDoomChargeBar(npcId) || npcId == NpcID.TOA_KEPHRI_BOSS_SHIELDED
+				|| npcId == NpcID.TOA_KEPHRI_BOSS_WEAK || npcId == NpcID.TOA_KEPHRI_BOSS_ENRAGE
+				|| npcId == NpcID.TOA_KEPHRI_BOSS_DEAD || npcId == NpcID.YAMA_VOIDFLARE
+				|| npcId == NpcID.ENT_TOTEMS_SITE_ICON || npcId == NpcID.GATHERING_EVENT_SAPLING_NPC_HPBAR_1X1
+				|| npcId == NpcID.GATHERING_EVENT_SAPLING_NPC_HPBAR_2X2 || npcId == NpcID.RAIDS_ICEDEMON_NONCOMBAT
+				|| npcId == NpcID.MM_LAB_TABLE_BAR || npcId == NpcID.WHISPERER || npcId == NpcID.WHISPERER_MELEE
+				|| npcId == NpcID.WHISPERER_QUEST || npcId == NpcID.WHISPERER_MELEE_QUEST
+				|| npcId == NpcID.VERZIK_PILLAR_NPC || npcId == NpcID.VERZIK_COLLAPSING_PILLAR_NPC
+				|| npcId == NpcID.VERZIK_STORY_PILLAR_NPC || npcId == NpcID.VERZIK_STORY_COLLAPSING_PILLAR_NPC
+				|| npcId == NpcID.VERZIK_HARD_PILLAR_NPC || npcId == NpcID.VERZIK_HARD_COLLAPSING_PILLAR_NPC;
 	}
-
 
 	static boolean usesDoomChargeBar(int npcId)
 	{
-		return npcId == NpcID.DOM_BOSS
-			|| npcId == NpcID.DOM_BOSS_SHIELDED
-			|| npcId == NpcID.DOM_BOSS_BURROWED;
+		return npcId == NpcID.DOM_BOSS || npcId == NpcID.DOM_BOSS_SHIELDED || npcId == NpcID.DOM_BOSS_BURROWED;
 	}
 }
