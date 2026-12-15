@@ -28,7 +28,7 @@ Health information depends on the actor:
 | Actor | What the display can show |
 | --- | --- |
 | My player | Exact current and maximum HP, or a percentage. |
-| NPCs | Estimated current HP from the visible health bar when maximum HP is known; otherwise a visible percentage. |
+| NPCs | Uses the in-game HP display for a matching boss target. Other NPCs use the visible bar and hitsplats to estimate HP, or a percentage when maximum HP is unknown. |
 | Other players | Visible health percentages. |
 | Opted-in party members | The most recently received shared values, until they expire. |
 

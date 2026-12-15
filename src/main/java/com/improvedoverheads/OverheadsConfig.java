@@ -913,7 +913,7 @@ public interface OverheadsConfig extends Config
 		return OverheadsBarDisplay.BOTH;
 	}
 
-	@ConfigItem(hidden = true, keyName = "npcHealthDisplay", name = "NPC HP display", description = "NPC numbers show the visible HP percentage.", section = HEALTH_BARS_SECTION, position = 102)
+	@ConfigItem(hidden = true, keyName = "npcHealthDisplay", name = "NPC HP display", description = "Uses the matching boss HP display or estimates HP from the bar and hits. Unknown maximums show a percentage.", section = HEALTH_BARS_SECTION, position = 102)
 	default OverheadsBarDisplay npcHealthDisplay()
 	{
 		return OverheadsBarDisplay.BAR_ONLY;
@@ -1138,7 +1138,7 @@ public interface OverheadsConfig extends Config
 		return 100;
 	}
 
-	@ConfigItem(hidden = true, keyName = "healthNumberFormat", name = "HP number format", description = "Format for your own HP; other actors use visible percentages.", section = HEALTH_BARS_SECTION, position = 200)
+	@ConfigItem(hidden = true, keyName = "healthNumberFormat", name = "HP number format", description = "Choose current HP, current / maximum, or percentage. Other players show percentages.", section = HEALTH_BARS_SECTION, position = 200)
 	default OverheadsNumberFormat healthNumberFormat()
 	{
 		return OverheadsNumberFormat.CURRENT;

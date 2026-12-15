@@ -24,10 +24,14 @@ import net.runelite.api.Actor;
 import net.runelite.api.Client;
 import net.runelite.api.HitsplatID;
 import net.runelite.api.NPC;
+import net.runelite.api.Player;
 import net.runelite.api.Point;
 import net.runelite.api.Skill;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.SpriteID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.gameval.VarPlayerID;
+import net.runelite.api.widgets.Widget;
 import net.runelite.client.game.NPCManager;
 
 final class OverheadsHealthBarRenderer
@@ -100,6 +104,7 @@ final class OverheadsHealthBarRenderer
 	private BufferedImage prayerSprite;
 	private Color prayerSpriteColor;
 	private final Map<Actor, DamageTrailState> damageTrails = new IdentityHashMap<>();
+	private final Map<NPC, NpcHealthEstimate> npcHealth = new IdentityHashMap<>();
 	private long nextDamageTrailPruneMillis;
 
 	@Inject
@@ -189,10 +194,7 @@ final class OverheadsHealthBarRenderer
 				{
 					fill = config.lowResourceColor();
 				}
-				String text = self
-						? config.healthNumberFormat().format(client.getBoostedSkillLevel(Skill.HITPOINTS),
-								client.getRealSkillLevel(Skill.HITPOINTS))
-						: observedHealthText(fraction, exactMaximumHitpoints(actor), config.healthNumberFormat());
+				String text = display == OverheadsBarDisplay.BAR_ONLY ? "" : healthText(actor, ratio, scale);
 				renderBar(graphics, bounds, vertical, display, placement.side(), fraction, trail, fill,
 						config.healthBarFrontSecondaryColor(), config.healthBarOpacity(), text, config.healthTextFont(),
 						low ? config.lowResourceColor() : config.healthTextColor(), zoom,
@@ -487,13 +489,68 @@ final class OverheadsHealthBarRenderer
 		return top;
 	}
 
-	static String observedHealthText(double fraction, Integer maximum, OverheadsNumberFormat format)
+	String healthText(Actor actor, int ratio, int scale)
 	{
-		double bounded = Math.max(0, Math.min(1, fraction));
-		if (maximum == null || maximum <= 0 || format == OverheadsNumberFormat.PERCENTAGE)
-			return Math.round(bounded * 100) + "%";
-		String value = format.format((int) Math.round(bounded * maximum), maximum);
-		return value;
+		if (actor == client.getLocalPlayer())
+		{
+			return config.healthNumberFormat().format(client.getBoostedSkillLevel(Skill.HITPOINTS),
+					client.getRealSkillLevel(Skill.HITPOINTS));
+		}
+		if (!(actor instanceof NPC))
+		{
+			return Math.round(healthFraction(ratio, scale) * 100) + "%";
+		}
+
+		NPC npc = (NPC) actor;
+		String bossHp = bossHealthText(npc, ratio, scale);
+		if (bossHp != null)
+		{
+			npcHealth.remove(npc);
+			return bossHp;
+		}
+
+		Integer maximum = exactMaximumHitpoints(npc);
+		if (maximum != null)
+		{
+			NpcHealthEstimate estimate = npcHealth.computeIfAbsent(npc, ignored -> new NpcHealthEstimate());
+			int current = estimate.current(npc.getId(), client.getTickCount(), ratio, scale, maximum);
+			if (current >= 0)
+			{
+				return config.healthNumberFormat().format(current, maximum);
+			}
+		}
+		return Math.round(healthFraction(ratio, scale) * 100) + "%";
+	}
+
+	private String bossHealthText(NPC npc, int ratio, int scale)
+	{
+		Player player = client.getLocalPlayer();
+		if (player == null || player.getInteracting() != npc
+				|| client.getVarbitValue(VarbitID.HPBAR_HUD_BOSS_DISABLED) != 0)
+		{
+			return null;
+		}
+
+		int bossId = client.getVarpValue(VarPlayerID.HPBAR_HUD_NPC);
+		if (bossId < 0 || npc.getComposition() == null || npc.getComposition().getId() != bossId)
+		{
+			return null;
+		}
+
+		Widget text = client.getWidget(InterfaceID.HpbarHud.HP_BAR_TEXT);
+		if (text == null || text.isHidden())
+		{
+			return null;
+		}
+
+		int current = client.getVarbitValue(VarbitID.HPBAR_HUD_HP);
+		int maximum = client.getVarbitValue(VarbitID.HPBAR_HUD_BASEHP);
+		if (maximum <= 0 || current < 0 || current > maximum)
+		{
+			return null;
+		}
+		int expectedRatio = current == 0 ? 0 : 1 + (int) ((long) (scale - 1) * current / maximum);
+		return ratio == expectedRatio ? config.healthNumberFormat().format(current, maximum) : null;
 	}
 
 	private boolean showHealth(Actor actor)
@@ -590,8 +647,24 @@ final class OverheadsHealthBarRenderer
 			return;
 		}
 
-		if (actor == null || amount <= 0 || !isHealthDamageHitsplat(hitsplatType) || !config.healthBarsEnabled()
-				|| (config.healthBarStyle() == OverheadsHealthBarStyle.NATIVE) || !config.healthBarDamageTrailEnabled()
+		if (actor == null || amount <= 0 || !config.healthBarsEnabled())
+		{
+			return;
+		}
+
+		boolean damage = isHealthDamageHitsplat(hitsplatType);
+		if (actor instanceof NPC && (damage || hitsplatType == HitsplatID.HEAL))
+		{
+			OverheadsBarDisplay display = config.npcHealthDisplay();
+			if (display == OverheadsBarDisplay.NUMBERS_ONLY || display == OverheadsBarDisplay.BOTH)
+			{
+				NPC npc = (NPC) actor;
+				npcHealth.computeIfAbsent(npc, ignored -> new NpcHealthEstimate())
+						.record(npc.getId(), client.getTickCount(), damage ? -amount : amount);
+			}
+		}
+
+		if (!damage || config.healthBarStyle() == OverheadsHealthBarStyle.NATIVE || !config.healthBarDamageTrailEnabled()
 				|| orDefault(config.healthBarDamageTrailColor(), DEFAULT_DAMAGE_TRAIL_COLOR).getAlpha() == 0)
 		{
 			return;
@@ -1220,6 +1293,7 @@ final class OverheadsHealthBarRenderer
 		}
 
 		damageTrails.remove(actor);
+		npcHealth.remove(actor);
 	}
 
 	private void pruneDamageTrails(long nowMillis)
@@ -1275,6 +1349,7 @@ final class OverheadsHealthBarRenderer
 		prayerSprite = null;
 		prayerSpriteColor = null;
 		damageTrails.clear();
+		npcHealth.clear();
 		nextDamageTrailPruneMillis = 0L;
 		clearRoundedGeometryCache();
 	}

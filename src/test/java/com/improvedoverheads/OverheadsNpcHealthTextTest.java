@@ -4,7 +4,9 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.function.Consumer;
 import javax.swing.*;
+import net.runelite.api.Client;
 import net.runelite.api.NPC;
+import net.runelite.client.game.NPCManager;
 import net.runelite.client.config.FontType;
 import net.runelite.client.ui.components.ColorJButton;
 import net.runelite.client.ui.components.colorpicker.ColorPickerManager;
@@ -94,11 +96,21 @@ public class OverheadsNpcHealthTextTest
 	@Test
 	public void observedNpcNumbersUseSelectedFormatWithoutPretendingUnknownHpIsExact()
 	{
-		assertEquals("50/100",
-				OverheadsHealthBarRenderer.observedHealthText(0.5, 100, OverheadsNumberFormat.CURRENT_MAXIMUM));
-		assertEquals("50", OverheadsHealthBarRenderer.observedHealthText(0.5, 100, OverheadsNumberFormat.CURRENT));
-		assertEquals("50%", OverheadsHealthBarRenderer.observedHealthText(0.5, 100, OverheadsNumberFormat.PERCENTAGE));
-		assertEquals("50%", OverheadsHealthBarRenderer.observedHealthText(0.5, null, OverheadsNumberFormat.CURRENT));
+		NPC npc = mock(NPC.class);
+		when(npc.getId()).thenReturn(42);
+		OverheadsConfig config = mock(OverheadsConfig.class);
+		NPCManager manager = mock(NPCManager.class);
+		when(manager.getHealth(42)).thenReturn(100);
+		OverheadsHealthBarRenderer renderer = new OverheadsHealthBarRenderer(mock(Client.class), config, manager);
+		when(config.healthNumberFormat()).thenReturn(OverheadsNumberFormat.CURRENT_MAXIMUM);
+		assertEquals("50/100", renderer.healthText(npc, 15, 30));
+		when(config.healthNumberFormat()).thenReturn(OverheadsNumberFormat.CURRENT);
+		assertEquals("50", renderer.healthText(npc, 15, 30));
+		when(config.healthNumberFormat()).thenReturn(OverheadsNumberFormat.PERCENTAGE);
+		assertEquals("50%", renderer.healthText(npc, 15, 30));
+		when(config.healthNumberFormat()).thenReturn(OverheadsNumberFormat.CURRENT);
+		when(manager.getHealth(42)).thenReturn(null);
+		assertEquals("50%", renderer.healthText(npc, 15, 30));
 	}
 
 	private static BufferedImage render(OverheadsHealthBarRenderer renderer, NPC npc)

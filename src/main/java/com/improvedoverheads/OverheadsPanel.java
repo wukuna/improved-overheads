@@ -280,7 +280,7 @@ final class OverheadsPanel extends PluginPanel
 						"Place numbers on, above or below the health bar.", config::healthTextPosition,
 						OverheadsBarTextPosition.values());
 				choice(group, "healthNumberFormat", "HP number format",
-						"Current, current / maximum, or percentage. NPC HP is estimated from its visible health bar; unknown maximums use percentages.",
+						"Current, current / maximum, or percentage. Unknown maximums show a percentage.",
 						config::healthNumberFormat, OverheadsNumberFormat.values());
 				color(group, "healthTextColor", "HP number color", "HP number color.", config::healthTextColor);
 				color(group, OverheadsConfig.HEALTH_BAR_FRONT_COLOR_KEY, "Front color",
@@ -362,7 +362,7 @@ final class OverheadsPanel extends PluginPanel
 						"Comma-separated NPC IDs whose ordinary HP display should be hidden. Special encounter bars remain native.",
 						config::hiddenNpcHealthIds);
 
-				choice(group, "npcHealthDisplay", "HP display", "NPC numbers show the visible HP percentage.",
+				choice(group, "npcHealthDisplay", "HP display", "Uses the matching boss HP display or estimates HP from the bar and hits. Unknown maximums show a percentage.",
 						config::npcHealthDisplay, OverheadsBarDisplay.values());
 				choice(group, "otherHealthDisplay", "HP display",
 						"Ordinary player numbers use visible HP percentages. Shared party HP uses the received value.",
