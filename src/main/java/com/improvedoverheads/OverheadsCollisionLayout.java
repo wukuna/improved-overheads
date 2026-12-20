@@ -17,6 +17,11 @@ import net.runelite.client.config.FontType;
 
 final class OverheadsCollisionLayout implements AutoCloseable
 {
+	enum Priority
+	{
+		HEALTH_BAR, SIDE_PRAYER, HEALTH_NUMBER, NORMAL
+	}
+
 	static final class Memory
 	{
 		private final Map<String, Slot> slots = new HashMap<>();
@@ -42,14 +47,17 @@ final class OverheadsCollisionLayout implements AutoCloseable
 		private final String key;
 		private final Slot slot;
 		private final Rectangle bounds;
+		private final Priority priority;
 		private final Consumer<Graphics2D> painter;
 
-		private Command(Graphics2D graphics, String key, Slot slot, Rectangle bounds, Consumer<Graphics2D> painter)
+		private Command(Graphics2D graphics, String key, Slot slot, Rectangle bounds, Priority priority,
+				Consumer<Graphics2D> painter)
 		{
 			this.graphics = graphics;
 			this.key = key;
 			this.slot = slot;
 			this.bounds = new Rectangle(bounds);
+			this.priority = priority;
 			this.painter = painter;
 		}
 	}
@@ -93,6 +101,12 @@ final class OverheadsCollisionLayout implements AutoCloseable
 	static void draw(OverheadsCollisionLayout layout, Graphics2D graphics, String key, OverheadsPosition side,
 			Rectangle bounds, Consumer<Graphics2D> painter)
 	{
+		draw(layout, graphics, key, side, bounds, Priority.NORMAL, painter);
+	}
+
+	static void draw(OverheadsCollisionLayout layout, Graphics2D graphics, String key, OverheadsPosition side,
+			Rectangle bounds, Priority priority, Consumer<Graphics2D> painter)
+	{
 		if (layout == null)
 		{
 			painter.accept(graphics);
@@ -108,12 +122,12 @@ final class OverheadsCollisionLayout implements AutoCloseable
 			slot = new Slot(layout.memory.sequence++, side);
 			layout.memory.slots.put(key, slot);
 		}
-		layout.commands.add(new Command((Graphics2D) graphics.create(), key, slot, bounds, painter));
+		layout.commands.add(new Command((Graphics2D) graphics.create(), key, slot, bounds, priority, painter));
 	}
 
 	void render()
 	{
-		commands.sort(Comparator.<Command>comparingInt(command -> nativeHealth(command) ? 0 : 1)
+		commands.sort(Comparator.comparing((Command command) -> command.priority)
 				.thenComparingLong(command -> command.slot.order));
 		List<Rectangle> occupied = new ArrayList<>();
 		Set<String> seen = new HashSet<>();
@@ -125,7 +139,7 @@ final class OverheadsCollisionLayout implements AutoCloseable
 				obstacles = new ArrayList<>(occupied);
 				obstacles.addAll(chatObstacles);
 			}
-			Point previous = nativeHealth(command) ? new Point() : command.slot.shift;
+			Point previous = command.priority == Priority.NORMAL ? command.slot.shift : new Point();
 			Point shift = avoid ? resolve(command.bounds, command.slot.side, previous, obstacles, gap) : new Point();
 			command.slot.shift = shift;
 			Rectangle actual = new Rectangle(command.bounds);
@@ -161,11 +175,6 @@ final class OverheadsCollisionLayout implements AutoCloseable
 			}
 		}
 		memory.slots.keySet().retainAll(seen);
-	}
-
-	private static boolean nativeHealth(Command command)
-	{
-		return command.key.equals("health") && command.slot.side == OverheadsPosition.ABOVE;
 	}
 
 	static Point fit(Rectangle bounds, Rectangle viewport)

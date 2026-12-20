@@ -1,5 +1,6 @@
 package com.improvedoverheads;
 
+import com.improvedoverheads.OverheadsCollisionLayout.Priority;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.GradientPaint;
@@ -253,7 +254,18 @@ final class OverheadsHealthBarRenderer
 				font, zoom, prayer ? config.prayerBorderThickness() : config.healthBarBorderThickness(), opacity,
 				prayer && config.prayerTickIndicator() ? 255 : textColor.getAlpha(),
 				prayer ? config.prayerTextPosition() : config.healthTextPosition());
-		OverheadsCollisionLayout.draw(layout, graphics, prayer ? "prayer" : "health", position, painted,
+		Priority priority = Priority.NORMAL;
+		if (!prayer && position == OverheadsPosition.ABOVE)
+		{
+			priority = display == OverheadsBarDisplay.NUMBERS_ONLY || opacity == 0
+					? Priority.HEALTH_NUMBER : Priority.HEALTH_BAR;
+		}
+		else if (prayer && vertical && display != OverheadsBarDisplay.NUMBERS_ONLY && opacity > 0
+				&& (position == OverheadsPosition.LEFT || position == OverheadsPosition.RIGHT) && config.avoidOverlap())
+		{
+			priority = Priority.SIDE_PRAYER;
+		}
+		OverheadsCollisionLayout.draw(layout, graphics, prayer ? "prayer" : "health", position, painted, priority,
 				g -> paintBar(g, bounds, vertical, display, position, fraction, trail, fill, secondFill, opacity, text,
 						font, textColor, zoom, segmentMaximum, prayer, restore, maximum));
 	}

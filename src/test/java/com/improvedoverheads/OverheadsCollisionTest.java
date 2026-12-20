@@ -9,13 +9,102 @@ import java.util.HashMap;
 import java.util.Map;
 import net.runelite.api.HeadIcon;
 import net.runelite.api.HitsplatID;
+import net.runelite.api.Prayer;
+import net.runelite.api.Skill;
 import net.runelite.api.gameval.SpriteID;
+import net.runelite.client.config.FontType;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 public class OverheadsCollisionTest
 {
+	@Test
+	public void sidePrayerReturnsToItsPlayerOffsetAfterTemporaryHealthOverlap()
+	{
+		for (OverheadsPosition side : new OverheadsPosition[] { OverheadsPosition.LEFT, OverheadsPosition.RIGHT })
+		{
+			OverheadsRenderPipelineTest.Fixture f = fixture(OverheadsPosition.ABOVE);
+			when(f.config.prayerPosition()).thenReturn(side);
+			when(f.config.prayerOrientation()).thenReturn(OverheadsOrientation.VERTICAL);
+			when(f.config.prayerDisplay()).thenReturn(OverheadsBarDisplay.BAR_ONLY);
+			when(f.config.prayerScaleWithZoom()).thenReturn(false);
+			when(f.config.prayerWidth()).thenReturn(50);
+			when(f.config.prayerHeight()).thenReturn(8);
+			when(f.config.componentGap()).thenReturn(4);
+			when(f.config.avoidOverlap()).thenReturn(true);
+			when(f.config.prayerVisibility()).thenReturn(OverheadsPrayerVisibility.ACTIVE);
+			when(f.client.isPrayerActive(Prayer.PROTECT_FROM_MELEE)).thenReturn(true);
+			when(f.config.playerHealthWidth()).thenReturn(10);
+			when(f.config.playerHealthHeight()).thenReturn(2);
+			when(f.config.healthBarYOffset()).thenReturn(2);
+			when(f.config.healthTextFont()).thenReturn(new FontType().withFamily("Arial").withSize(16).withBold(true));
+			when(f.config.selfHealthDisplay()).thenReturn(OverheadsBarDisplay.NUMBERS_ONLY);
+			when(f.config.healthNumberFormat()).thenReturn(OverheadsNumberFormat.CURRENT);
+			when(f.client.getBoostedSkillLevel(Skill.HITPOINTS)).thenReturn(109);
+			when(f.config.healthScaleWithZoom()).thenReturn(false);
+			when(f.config.runDisplay()).thenReturn(OverheadsBarDisplay.HIDDEN);
+			Rectangle original = colorBounds(renderLarge(f), Color.CYAN);
+			assertNotNull(original);
+			f.zoom = 0.25;
+			BufferedImage close = renderLarge(f);
+			Rectangle withNumber = colorBounds(close, Color.CYAN);
+			assertNotNull(withNumber);
+			assertNotNull(colorBounds(close, Color.RED));
+			assertEquals(original.x, withNumber.x);
+			assertFalse(withNumber.intersects(colorBounds(close, Color.RED)));
+			when(f.config.selfHealthDisplay()).thenReturn(OverheadsBarDisplay.BAR_ONLY);
+			when(f.config.playerHealthWidth()).thenReturn(70);
+			when(f.config.playerHealthHeight()).thenReturn(8);
+			when(f.config.healthBarStyle()).thenReturn(OverheadsHealthBarStyle.SOLID);
+			when(f.config.healthBarFrontGradient()).thenReturn(OverheadsHealthBarGradient.SOLID);
+			when(f.config.healthBarFrontSecondaryColor()).thenReturn(Color.RED);
+			BufferedImage withHealth = renderLarge(f);
+			Rectangle displaced = colorBounds(withHealth, Color.CYAN);
+			assertNotNull(displaced);
+			assertNotNull(colorBounds(withHealth, Color.RED));
+			assertNotEquals(original.x, displaced.x);
+			assertFalse(displaced.intersects(colorBounds(withHealth, Color.RED)));
+			when(f.config.selfHealthDisplay()).thenReturn(OverheadsBarDisplay.NUMBERS_ONLY);
+			assertEquals(withNumber, colorBounds(renderLarge(f), Color.CYAN));
+			when(f.config.selfHealthDisplay()).thenReturn(OverheadsBarDisplay.HIDDEN);
+			BufferedImage hidden = renderLarge(f);
+			assertNull(colorBounds(hidden, Color.RED));
+			assertEquals(withNumber, colorBounds(hidden, Color.CYAN));
+			f.zoom = 1;
+			assertEquals(original, colorBounds(renderLarge(f), Color.CYAN));
+			when(f.client.isPrayerActive(Prayer.PROTECT_FROM_MELEE)).thenReturn(false);
+			assertNull(colorBounds(renderLarge(f), Color.CYAN));
+			when(f.client.isPrayerActive(Prayer.PROTECT_FROM_MELEE)).thenReturn(true);
+			assertEquals(original, colorBounds(renderLarge(f), Color.CYAN));
+		}
+	}
+
+	@Test
+	public void preExistingChatDoesNotClaimTheSidePrayerSlot()
+	{
+		OverheadsRenderPipelineTest.Fixture f = fixture(OverheadsPosition.ABOVE);
+		when(f.config.prayerPosition()).thenReturn(OverheadsPosition.RIGHT);
+		when(f.config.prayerOrientation()).thenReturn(OverheadsOrientation.VERTICAL);
+		when(f.config.prayerDisplay()).thenReturn(OverheadsBarDisplay.HIDDEN);
+		when(f.config.prayerXOffset()).thenReturn(3);
+		when(f.config.prayerYOffset()).thenReturn(-2);
+		when(f.config.avoidOverlap()).thenReturn(true);
+		when(f.config.chatPosition()).thenReturn(OverheadsPosition.RIGHT);
+		renderLarge(f);
+		when(f.config.prayerDisplay()).thenReturn(OverheadsBarDisplay.BAR_ONLY);
+		BufferedImage withChat = renderLarge(f);
+		Rectangle bar = colorBounds(withChat, Color.CYAN);
+		assertNotNull(bar);
+		assertFalse(bar.intersects(colorBounds(withChat, Color.ORANGE)));
+		when(f.player.getOverheadText()).thenReturn(null);
+		Rectangle after = colorBounds(renderLarge(f), Color.CYAN);
+		f.overlay.reflow();
+		Rectangle expected = colorBounds(renderLarge(f), Color.CYAN);
+		assertEquals(expected, bar);
+		assertEquals(expected, after);
+	}
+
 	@Test
 	public void componentsSeparateOutwardOnAllSidesAndKeepManualOffsets()
 	{
