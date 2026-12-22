@@ -140,7 +140,7 @@ public class OverheadsPlugin extends Plugin
 				overlay.reflow();
 			}
 		}));
-		navigation = NavigationButton.builder().tooltip("Improved Overheads").icon(OverheadsPanel.icon()).priority(5)
+		navigation = NavigationButton.builder().tooltip("Improved Overheads").icon(OverheadsPanel.icon()).priority(8)
 				.panel(panel).build();
 		if (!config.hideSidePanel())
 			toolbar.addNavigation(navigation);
