@@ -43,6 +43,33 @@ public class NpcHealthEstimateTest
 	}
 
 	@Test
+	public void damageAndHealingFollowTheShownNumberAcrossStaleFrames()
+	{
+		NpcHealthEstimate estimate = new NpcHealthEstimate();
+		assertEquals(67, estimate.current(7, 5, 20, 30, 100));
+		estimate.record(7, 5, -11);
+		assertEquals(67, estimate.current(7, 5, 20, 30, 100));
+		assertEquals(56, estimate.current(7, 6, 17, 30, 100));
+		assertEquals(56, estimate.current(7, 6, 17, 30, 100));
+		estimate.record(7, 6, 4);
+		assertEquals(56, estimate.current(7, 6, 17, 30, 100));
+		assertEquals(60, estimate.current(7, 7, 18, 30, 100));
+		assertEquals(60, estimate.current(7, 7, 18, 30, 100));
+	}
+
+	@Test
+	public void aSingleBarStepWithoutAHealDoesNotAssumeHalfABarOfRegeneration()
+	{
+		NpcHealthEstimate estimate = new NpcHealthEstimate();
+		estimate.exact(9, 1, 17, 30, 100, 58);
+		assertEquals(59, estimate.current(9, 2, 18, 30, 100));
+		estimate.record(9, 2, -10);
+		assertEquals(59, estimate.current(9, 2, 18, 30, 100));
+		assertEquals(59, estimate.current(9, 3, 18, 30, 100));
+		assertEquals(59, estimate.current(9, 4, 18, 30, 100));
+	}
+
+	@Test
 	public void hitsBetweenFramesNarrowTheRangeWithoutCountingTwice()
 	{
 		NpcHealthEstimate estimate = new NpcHealthEstimate();

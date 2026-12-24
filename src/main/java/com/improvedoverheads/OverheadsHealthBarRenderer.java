@@ -517,7 +517,6 @@ final class OverheadsHealthBarRenderer
 		String bossHp = bossHealthText(npc, ratio, scale);
 		if (bossHp != null)
 		{
-			npcHealth.remove(npc);
 			return bossHp;
 		}
 
@@ -562,7 +561,13 @@ final class OverheadsHealthBarRenderer
 			return null;
 		}
 		int expectedRatio = current == 0 ? 0 : 1 + (int) ((long) (scale - 1) * current / maximum);
-		return ratio == expectedRatio ? config.healthNumberFormat().format(current, maximum) : null;
+		if (ratio != expectedRatio)
+		{
+			return null;
+		}
+		npcHealth.computeIfAbsent(npc, ignored -> new NpcHealthEstimate())
+			.exact(npc.getId(), client.getTickCount(), ratio, scale, maximum, current);
+		return config.healthNumberFormat().format(current, maximum);
 	}
 
 	private boolean showHealth(Actor actor)
